@@ -265,13 +265,6 @@ sections:
       - { title: White-hat only, text: "No keyword-stuffed business names, fake addresses, fake reviews or link networks. They work briefly, then get listings suspended." }
       - { title: No lock-in, text: "No long contracts. The work has to earn the next month." }
       - { title: Proven results, text: "461 calls from one Google Business Profile and +38% Map Pack visibility for another, with the screenshots to show it." }
-  - type: quotes
-    eyebrow: Client voices
-    heading: "What local business owners say"
-    quotes:
-      - { quote: "Within 90 days my plumbing business was ranking #1 in the Dhaka map pack. Calls more than tripled. Best SEO investment I've ever made.", name: "Arif H.", meta: "Plumbing Services · Dhaka" }
-      - { quote: "Ratul is the best Local SEO expert in Bangladesh, period. The technical work behind the rankings is on another level.", name: "Sadia R.", meta: "Dental Clinic · Chattogram" }
-      - { quote: "Our Google Business Profile finally started generating real leads. Reviews, calls, direction requests, everything went up.", name: "Mehedi K.", meta: "Auto Repair · Sylhet" }
 showResults: true
 showCases: true
 pricing: none

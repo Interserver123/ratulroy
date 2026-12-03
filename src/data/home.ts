@@ -187,7 +187,7 @@ export const whyPoints = [
 export const aggregates = [
   { value: "1M+", label: "Organic clicks generated" },
   { value: "55M+", label: "Search impressions earned" },
-  { value: "+200%", label: "Avg. inbound call growth" },
+  { value: "+205%", label: "GBP calls, year over year (one client)" },
   { value: "Top 1-3", label: "Map pack rankings achieved" },
 ];
 

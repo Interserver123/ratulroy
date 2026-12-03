@@ -64,14 +64,9 @@ sections:
       - { title: AI search ready, text: "Entity and schema work that helps AI Overviews, ChatGPT search, Gemini and Perplexity describe your business correctly." }
       - { title: Enquiry-focused reporting, text: "Reporting on RFQs, enquiries and calls by category, not ranking screenshots for keywords nobody searches." }
       - { title: Transparent process, text: "Monthly reports on rankings, indexed pages, traffic and enquiries, so you know what the work produced." }
-  - type: quotes
+  - type: prose
     alt: true
-    eyebrow: Client Voices
-    heading: "What wholesale clients say"
-    quotes:
-      - { quote: "Our category pages were invisible. Six months in, we're ranking for the supplier and bulk queries that actually bring RFQs. Our pipeline finally compounds.", name: "Tanvir A.", meta: "Industrial Supplies Distributor · Dhaka" }
-      - { quote: "Ratul understands B2B catalogs in a way most SEOs don't. The technical and schema work alone unlocked thousands of indexed SKUs.", name: "Nadia I.", meta: "FMCG Wholesale · Chattogram" }
-      - { quote: "Each depot now ranks in its own local pack. The depot-level GBP strategy was a game changer for our regional sales teams.", name: "Rafiq M.", meta: "Building Materials Distributor · Sylhet" }
+    heading: "Selling to trades, contractors or Old Dhaka markets?"
     body:
       - "Many distributors sell to trades and contractors. If that is your market, see how your buyers search on the [home services SEO page](/seo-for-home-services). Distributors in Old Dhaka's wholesale markets can also read the notes on [Local SEO in Dhaka](/local-seo-dhaka)."
 faqHeading: "Everything You Need to Know About Wholesale Distributor SEO"
@@ -83,8 +78,6 @@ faqs:
   - { q: "Can a warehouse have a Google Business Profile?", a: "Only if it serves customers in person during its stated hours, for example as a trade counter, showroom or collection point. A warehouse that only ships orders is not eligible. Each eligible location gets its own profile, location page and citations." }
   - { q: "Should product pages show prices if we quote every order?", a: "Not necessarily. You can rank without public prices. Show what you can (MOQ, pack sizes, price from, or tier bands) and make the quote request easy. Without a price, Google won't show price rich results, but the pages can still rank for product and supplier searches." }
   - { q: "Do you work with distributors outside Bangladesh?", a: "Yes. I work with distributors in Bangladesh and internationally. The principles around catalog SEO, trade search intent and supplier authority hold in any market; the directories, languages and local search habits change from country to country." }
-showResults: true
-showCases: true
 pricing: default
 related: [services, technical, gbp, geo, cases, book]
 finalCta:
