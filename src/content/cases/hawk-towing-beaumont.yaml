@@ -82,7 +82,6 @@ sections:
       - { title: "sell your junk car for cash: #1 (KD 56%)", text: "The junk car page also wins this broader search with no city in it, above CarBrain and a large parts site.", image: "cases/hawk/sell-junk-car-for-cash-serp.jpg" }
       - { title: "motorcycle towing service: #1", text: "The dedicated motorcycle towing page ranks first for a specialist search most local competitors don't target.", image: "cases/hawk/motorcycle-towing-serp.jpg" }
       - { title: "Independent check: cash for junk cars beaumont", text: "FatRank's US rank checker, which is not personalised to my browser, confirms position 1 for /cash-for-junk-cars.", image: "cases/hawk/fatrank-cash-for-junk-cars-beaumont.jpg" }
-      - { title: "Independent check: cash for junk cars beaumont tx", text: "Position 1 again for the variant with \"tx\".", image: "cases/hawk/fatrank-cash-for-junk-cars-beaumont-tx.jpg" }
   - type: images
     id: ai-search
     eyebrow: "AI search"

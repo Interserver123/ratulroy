@@ -11,7 +11,7 @@ ctas:
   - { label: Get Free Local SEO Audit, href: "/#free-audit" }
   - { label: Book strategy call, href: /book-strategy-call, style: ghost }
 intro:
-  - "These case studies document SEO projects I ran for local service businesses, an e-commerce store and content publishers. Across all my client work I have generated 1.4M+ organic clicks and 68M+ search impressions; these five projects show the method behind the numbers. Every figure comes from a source screenshot (Google Business Profile Performance, Google Search Console, Shopify, Semrush or Ahrefs), not a designed report."
+  - "These case studies document SEO projects I ran for local service businesses, an e-commerce store and content publishers. Across all my client work I have generated 1M+ organic clicks and 55M+ search impressions; these five projects show the method behind the numbers. Every figure comes from a source screenshot (Google Business Profile Performance, Google Search Console, Shopify, Semrush or Ahrefs), not a designed report."
 sections:
   - type: prose
     alt: true

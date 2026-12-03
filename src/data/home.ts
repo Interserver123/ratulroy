@@ -185,8 +185,8 @@ export const whyPoints = [
 ];
 
 export const aggregates = [
-  { value: "1.4M+", label: "Organic clicks generated" },
-  { value: "68M+", label: "Search impressions earned" },
+  { value: "1M+", label: "Organic clicks generated" },
+  { value: "55M+", label: "Search impressions earned" },
   { value: "+200%", label: "Avg. inbound call growth" },
   { value: "Top 1-3", label: "Map pack rankings achieved" },
 ];
@@ -212,17 +212,9 @@ export const results: Result[] = [
     tags: ["Organic SEO", "Search Console", "Website Ranking"],
   },
   {
-    period: "24 months",
-    title: "Scaled Search Visibility",
-    image: "results/website/website-result-2.png",
-    metric: "1.35M clicks · 64M impressions",
-    text: "Compounding impressions and clicks growth from improved indexation, internal linking and search intent-aligned content.",
-    tags: ["Organic Growth", "Technical SEO", "Content"],
-  },
-  {
     period: "6 months",
     title: "Early Organic Lift-Off",
-    image: "results/website/website-result-3.png",
+    image: "cases/techictalk-gsc.png",
     metric: "6.13K clicks · 376K impressions",
     text: "Compounding clicks and impressions growth on a new site after technical SEO foundations, on-page optimization and consistent topical publishing.",
     tags: ["Technical SEO", "On-Page SEO", "Search Console"],
@@ -263,24 +255,6 @@ export const results: Result[] = [
 
 export const gbpResults: Result[] = [
   {
-    period: "Geo-grid scan",
-    title: "Service-Area Map Pack Coverage",
-    metric: "Rank 1 across almost the whole grid",
-    text: "Geo-grid scan of a Dallas service business showing first-position Map Pack rankings across its service area.",
-    tags: ["Geo-Grid", "Google Maps", "Service Area"],
-    image: "results/gbp/gbp-result-1.jpg",
-    source: "Geo-grid tracker",
-  },
-  {
-    period: "Apr–Aug 2024",
-    title: "Calls From Business Profile",
-    metric: "461 calls in 5 months",
-    text: "Call volume from Google Business Profile climbing month over month after a full GBP and local SEO rebuild.",
-    tags: ["GBP Calls", "Lead Growth", "Local SEO"],
-    image: "results/gbp/gbp-result-3.jpeg",
-    source: "GBP Insights",
-  },
-  {
     period: "Jul–Nov 2025",
     title: "Education Academy Discovery",
     metric: "10,107 profile views · 4,461 searches",
@@ -296,15 +270,6 @@ export const gbpResults: Result[] = [
     text: "Profile views and search appearances both up 67.7% compared with the same period a year earlier.",
     tags: ["YoY Growth", "Profile Views", "GBP"],
     image: "results/gbp/gbp-result-6.png",
-    source: "GBP Insights",
-  },
-  {
-    period: "vs Sep 2023",
-    title: "Clinic Profile Visibility Lift",
-    metric: "3,647 views (+175.7%) · 1,845 searches (+239.8%)",
-    text: "A physiotherapy profile more than doubling both views and search appearances against its earlier baseline.",
-    tags: ["Healthcare", "Search Appearances", "GBP"],
-    image: "results/gbp/gbp-result-2.webp",
     source: "GBP Insights",
   },
   {
