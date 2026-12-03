@@ -31,7 +31,7 @@ const pages = walk(DIST)
     return {
       out: join(OUT, `${rel}.jpg`),
       title: strip(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]),
-      kicker: rel === "index" ? "Local SEO Specialist · Bangladesh & Worldwide" : rel.startsWith("blog/") ? crumbsCat || "Local SEO Guide" : eyebrow,
+      kicker: rel === "index" ? "SEO Expert in Bangladesh · Serving Worldwide" : rel.startsWith("blog/") ? crumbsCat || "Local SEO Guide" : eyebrow,
       section: rel.startsWith("blog/") ? "Guide" : rel.startsWith("case-studies/") ? "Case study" : rel.startsWith("industries/") ? "Industry" : "",
     };
   });
@@ -77,7 +77,7 @@ h1{margin-top:34px;max-width:760px;font-family:D,sans-serif;font-weight:700;lett
 <div class="wrap">
 <div class="top"><span class="pin"></span>${esc(p.kicker || "Ratul Roy · Local SEO")}${p.section ? `<span class="sec">${p.section}</span>` : ""}</div>
 <h1>${esc(p.title)}</h1><div class="route"></div>
-<div class="foot"><img src="data:image/jpeg;base64,${portrait}"><div><b>Ratul Roy</b><span>Local SEO Specialist · Fiverr Level 2 · 4.9★ (243 reviews)</span></div><div class="url">ratulroy.com</div></div>
+<div class="foot"><img src="data:image/jpeg;base64,${portrait}"><div><b>Ratul Roy</b><span>Local SEO Expert · Fiverr Level 2 · 4.9★ (243 reviews)</span></div><div class="url">ratulroy.com</div></div>
 </div></body></html>`;
 
 const browser = await pw.chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
