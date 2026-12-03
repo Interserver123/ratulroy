@@ -63,6 +63,7 @@ const logo = img("brand/logo-portrait.jpg");
             <button type="button" data-tab-btn="overview" aria-current="page">Overview</button>
             <button type="button" data-tab-btn="leads">Leads <i data-badge-new></i></button>
             <button type="button" data-tab-btn="followups">Follow-ups <i data-badge-due></i></button>
+            <button type="button" data-tab-btn="calls">Calls <i data-badge-calls></i></button>
             <button type="button" data-tab-btn="audits">Audits <i data-badge-audits></i></button>
             <button type="button" data-tab-btn="messenger">Messenger <i data-badge-mc></i></button>
           </nav>
@@ -221,6 +222,39 @@ const logo = img("brand/logo-portrait.jpg");
           </div>
         </section>
 
+
+        <!-- ===== Calls ===== -->
+        <section data-tab="calls" hidden>
+          <div class="ov-hello ov-hello--sm">
+            <div>
+              <h1>Booked calls</h1>
+              <p class="adm-muted">Strategy calls booked on /book-strategy-call. Times are Bangladesh time. Cancelling frees the slot.</p>
+            </div>
+          </div>
+          <div class="au-kpis">
+            <div class="au-kpi au-kpi--late"><small>To confirm</small><b data-cl-requested>0</b></div>
+            <div class="au-kpi"><small>Confirmed</small><b data-cl-confirmed>0</b></div>
+            <div class="au-kpi"><small>Today</small><b data-cl-today>0</b></div>
+            <div class="au-kpi au-kpi--done"><small>Past</small><b data-cl-past>0</b></div>
+          </div>
+          <div class="ov-card">
+            <div class="adm-toolbar">
+              <div class="adm-toolbar__row">
+                <div class="adm-pills" data-cl-filter role="tablist" aria-label="Calls filter">
+                  <button class="adm-pill" type="button" data-f="upcoming" aria-selected="true">Upcoming</button>
+                  <button class="adm-pill" type="button" data-f="past" aria-selected="false">Past</button>
+                  <button class="adm-pill" type="button" data-f="cancelled" aria-selected="false">Cancelled</button>
+                  <button class="adm-pill" type="button" data-f="all" aria-selected="false">All</button>
+                </div>
+                <label class="adm-search">
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+                  <input type="search" placeholder="Search name, email or phone" data-cl-q aria-label="Search booked calls" />
+                </label>
+              </div>
+            </div>
+            <ul class="au-list" data-calls-list></ul>
+          </div>
+        </section>
 
         <!-- ===== Audits ===== -->
         <section data-tab="audits" hidden>
@@ -634,6 +668,12 @@ const logo = img("brand/logo-portrait.jpg");
   .au-report input { width: 100%; padding: 8px 12px; font-size: 0.85rem; border-radius: 999px; }
   .au-acts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .au-acts .adm-btn { padding: 7px 14px; font-size: 0.82rem; border-color: var(--line-2); }
+  .cl-date { display: grid; place-items: center; align-content: center; gap: 0; line-height: 1; }
+  .cl-date b { font-size: 1.05rem; }
+  .cl-date small { font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.8; }
+  .cl-seg button[data-status="confirmed"][aria-pressed="true"] { background: var(--good); }
+  .cl-seg button[data-status="cancelled"][aria-pressed="true"] { background: var(--accent); }
+  .au-item--requested { border-color: var(--accent-soft); }
 
   /* messenger */
   .mc-switch { display: inline-flex; align-items: center; gap: 10px; padding: 6px 16px 6px 6px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--paper); font: inherit; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
