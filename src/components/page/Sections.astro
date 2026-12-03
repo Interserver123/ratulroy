@@ -159,6 +159,31 @@ const auditTotal = (s: Section) => s.blocks?.reduce((n, b) => n + (b.bullets?.le
             </dl>
           )}
 
+          {/* ---- match: "which one is like me" tiles + short reading tips ---- */}
+          {s.type === "match" && (
+            <div class="pmatch">
+              {s.bullets && (
+                <ol class="pmatch__tips" data-reveal>
+                  {s.bullets.map((b, i) => (
+                    <li><span class="pmatch__n num" aria-hidden="true">{pad(i)}</span><span set:html={md(b)} /></li>
+                  ))}
+                </ol>
+              )}
+              <ul class="pmatch__grid">
+                {s.items?.map((it, i) => (
+                  <li data-reveal style={`--d:${i % 4}`}>
+                    <a class="pmatch__tile" href={it.href}>
+                      <span class="pmatch__who">{it.label}</span>
+                      <span class="pmatch__val num">{it.value}</span>
+                      <span class="pmatch__what">{it.title}</span>
+                      <span class="pmatch__go" aria-hidden="true">→</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {/* ---- images (screenshots with captions) ---- */}
           {s.type === "images" && (
             <div class="pimgs">
@@ -1909,5 +1934,124 @@ const auditTotal = (s: Section) => s.blocks?.reduce((n, b) => n + (b.bullets?.le
     .jy.is-in .jy__me span {
       animation: none;
     }
+  }
+
+  /* match tiles */
+  .pmatch {
+    display: grid;
+    gap: 22px;
+  }
+  .pmatch__tips {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  @media (min-width: 860px) {
+    .pmatch__tips {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .pmatch__tips li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--paper);
+    border: 1px dashed var(--line);
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+  .pmatch__n {
+    flex: none;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent);
+    padding-top: 2px;
+  }
+  .pmatch__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (min-width: 960px) {
+    .pmatch__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+  }
+  @media (max-width: 559px) {
+    .pmatch__tile {
+      padding: 14px 12px 12px;
+    }
+    .pmatch__who {
+      font-size: 0.64rem;
+    }
+    .pmatch__what {
+      font-size: 0.8rem;
+    }
+    .pmatch__go {
+      display: none;
+    }
+  }
+  .pmatch__grid > li {
+    display: flex;
+  }
+  .pmatch__tile {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    width: 100%;
+    padding: 18px 18px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s;
+  }
+  .pmatch__tile:hover,
+  .pmatch__tile:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+    border-color: var(--accent);
+  }
+  .pmatch__who {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-right: 22px;
+  }
+  .pmatch__val {
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 2.6vw, 2.1rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    color: var(--ink);
+  }
+  .pmatch__what {
+    font-size: 0.86rem;
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+  .pmatch__go {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    font-weight: 700;
+    color: var(--accent);
+    transition: transform 0.3s var(--ease);
+  }
+  .pmatch__tile:hover .pmatch__go {
+    transform: translateX(3px);
   }
 </style>
