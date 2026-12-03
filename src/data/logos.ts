@@ -1,5 +1,10 @@
 // Client logos shown in "Trusted by" strips. Files live in src/assets/img/logos.
 export const trustedLogos: [file: string, name: string][] = [
+  ["al-siraj-electronics-repairing.webp", "Al Siraj Electronics Repairing"],
+  ["dependable-cash-four-cars-miami.webp", "Dependable Cash Four Cars Miami"],
+  ["shs-engineering.webp", "SHS Engineering Pte. Ltd."],
+  ["buildworks-engineering.webp", "BuildWorks Engineering Pte. Ltd."],
+  ["sg-handyman.webp", "SG Handyman"],
   ["dallas-heating-and-ac.png", "Dallas Heating and AC"],
   ["amz-sellers-attorney.png", "AMZ Sellers Attorney"],
   ["lpma-primary-care-medicine.png", "LPMA Primary Care Medicine"],
