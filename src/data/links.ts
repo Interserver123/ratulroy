@@ -20,6 +20,11 @@ export const relatedLinks: Record<string, { title: string; text: string; href: s
     text: "Crawling, indexing, Core Web Vitals and structured data fixes that let the rest of the work count.",
     href: "/technical-seo",
   },
+  "web-design": {
+    title: "Website Design for Small Business",
+    text: "Mobile-first sites built from customer research, with CRO, SEO and a 90+ PageSpeed target.",
+    href: "/website-design-for-small-business",
+  },
   services: {
     title: "Local SEO Services",
     text: "GBP optimization, Google Maps ranking, website SEO, technical SEO & AI search.",

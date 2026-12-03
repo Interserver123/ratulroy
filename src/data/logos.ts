@@ -16,4 +16,5 @@ export const trustedLogos: [file: string, name: string][] = [
   ["qs-health-care-service.png", "QS Health Care Service"],
   ["chococraving.webp", "ChocoCraving"],
   ["hawk-towing-and-auto.png", "Hawk Towing & Auto"],
+  ["premium-motors.webp", "Premium Motors"],
 ];

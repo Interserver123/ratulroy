@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// LOCAL TEST DOUBLE for Meta Graph API + OpenRouter. Used only by scripts/messenger-test.mjs
+// LOCAL TEST DOUBLE for Meta Graph API + OpenRouter (+ Resend for password reset emails). Used only by scripts/messenger-test.mjs
 // so the integration can be exercised without real credentials. It is never deployed and
 // its answers are clearly fake; production always talks to graph.facebook.com / openrouter.ai.
 //   node scripts/messenger-mock.mjs   (port 8795)
@@ -41,6 +41,12 @@ createServer(async (req, res) => {
   if (p === "/__calls") return send(res, 200, calls);
   if (p === "/__reset") return (calls = []), send(res, 200, { ok: true });
   calls.push({ method: req.method, path: p, query: Object.fromEntries(url.searchParams), auth: req.headers.authorization ?? null, body });
+
+  // Resend (password reset emails)
+  if (p === "/emails") {
+    if (req.headers.authorization !== "Bearer re-test-key") return send(res, 401, { message: "Invalid API key" });
+    return send(res, 200, { id: `email_${Date.now()}` });
+  }
 
   // OpenRouter
   if (p === "/api/v1/models") return send(res, 200, { data: [{ id: "openai/gpt-4o-mini", name: "GPT-4o mini" }] });

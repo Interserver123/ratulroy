@@ -1,0 +1,173 @@
+title: "Website Design for Small Business: Mobile-First & Fast"
+description: "Website design for small business, built mobile-first on WordPress, Shopify, Webflow or custom code, with ICP research, CRO, SEO and a 90+ PageSpeed target."
+breadcrumb:
+  - { label: Home, href: / }
+  - { label: Services, href: /services }
+  - { label: Website Design for Small Business, href: /website-design-for-small-business }
+eyebrow: Website design
+h1: "Website Design for Small Business That Turns Visitors Into Calls"
+em: "Turns Visitors Into Calls"
+lead: "A mobile-first website planned around who your customers are, why they hesitate and what makes them pick up the phone. Built on the tech stack that suits your business, with SEO and speed in the build rather than bolted on after."
+heroChips: ["Mobile-first", "90+ PageSpeed target", "Any tech stack", "SEO built in"]
+heroStats:
+  - { value: "90+", label: "Mobile PageSpeed target" }
+  - { value: "6", label: "Step process" }
+  - { value: "1", label: "Person, start to finish" }
+ctas:
+  - { label: Get a website quote, href: /book-strategy-call }
+  - { label: See how it is built, href: "#process", style: ghost }
+updated: 2026-12-03
+entities:
+  - { name: Web design, sameAs: "https://en.wikipedia.org/wiki/Web_design" }
+  - { name: Responsive web design, sameAs: "https://en.wikipedia.org/wiki/Responsive_web_design" }
+  - { name: Conversion rate optimization, sameAs: "https://en.wikipedia.org/wiki/Conversion_rate_optimization" }
+  - { name: Search engine optimization, sameAs: "https://en.wikipedia.org/wiki/Search_engine_optimization" }
+intro:
+  - "**What does website design for small business include?** Research into who your ideal customer is and what they need to see before they trust you, a mobile-first layout written around that, conversion elements such as click-to-call and short forms, on-page and technical SEO, and a build tuned to load fast on a phone. The platform (WordPress, Shopify, Webflow or custom code) is chosen to fit how you will run the site, not the other way round."
+sections:
+  - type: problems
+    nav: Problems
+    eyebrow: Does this sound familiar
+    heading: "Why most small business websites get visits but no calls"
+    intro: "A good-looking site and a working site are not the same thing. These are the faults I see most often when a small business owner says the website \"does nothing\"."
+    items:
+      - { title: "It was designed on a desktop, used on a phone", text: "**Usual cause:** the layout was approved on a large screen. On a phone the phone number is buried, buttons are too small and the first screen shows a slider instead of what you do." }
+      - { title: "It talks about you, not the customer's problem", text: "**Usual cause:** copy written without researching the buyer. \"Welcome to our website\" and a company history, where the visitor wanted to know if you fix their problem, where, and how fast." }
+      - { title: "It loads slowly on mobile data", text: "**Usual cause:** a heavy theme or page builder, uncompressed images, sliders and a stack of plugins. Many visitors leave before the first screen appears." }
+      - { title: "Nobody finds it on Google", text: "**Usual cause:** no keyword plan, one page trying to rank for every service, missing title tags and schema, and nothing linking the site to your Google Business Profile." }
+      - { title: "Visitors leave without acting", text: "**Usual cause:** no clear next step, long forms, no reviews or proof near the call to action, and no reason to choose you over the next result." }
+      - { title: "You cannot update it yourself", text: "**Usual cause:** a platform picked for the designer's convenience, not yours, so every small change means waiting on a developer." }
+
+  - type: cards
+    nav: Approach
+    alt: true
+    columns: 3
+    eyebrow: How the design is decided
+    heading: "Designed from customer research, not from a template"
+    intro: "Before any layout, I work out who the site is for and what they need to believe before they contact you. Design decisions come from that, which is why two businesses in the same trade can end up with quite different sites."
+    items:
+      - { title: "ICP analysis", text: "Defining your ideal customer profile: who buys, who pays, what they search, which device they use and what makes a job worth having for you.", bullets: ["Best-customer and worst-customer patterns", "Search terms by service and area", "Device, location and time-of-day context", "Which enquiries you actually want more of"] }
+      - { title: "Buyer psychology", text: "Mapping the fears and doubts that stop someone contacting you, then answering each one on the page where it comes up.", bullets: ["Objections: price, trust, timing, quality", "Urgency versus considered purchases", "Trust signals the buyer looks for", "Message order that matches their decision"] }
+      - { title: "Messaging & page structure", text: "Turning the research into headlines, page order and calls to action, so the first screen says what you do, for whom and where.", bullets: ["One clear promise above the fold", "One page per core service", "Proof placed next to each ask", "Plain language your customers use"] }
+
+  - type: cards
+    nav: Conversion
+    columns: 3
+    eyebrow: Conversion rate optimization
+    heading: "Every page has one job: getting the right visitor to act"
+    intro: "Conversion rate optimization (CRO) is built into the first version of the site, not added later. These are the elements that usually decide whether a visitor calls, books or leaves."
+    items:
+      - { title: "Click-to-call and WhatsApp", text: "Tap-to-call phone numbers and WhatsApp links visible on every mobile screen, because for most local services a call is the conversion." }
+      - { title: "Short, forgiving forms", text: "Only the fields you need, the right keyboard for each field on mobile, clear errors and a confirmation that says what happens next." }
+      - { title: "Proof next to the ask", text: "Reviews, project photos, licences and guarantees placed beside the call to action, where the doubt actually appears." }
+      - { title: "Clear visual hierarchy", text: "One primary button per screen, contrast that passes accessibility checks and nothing competing with the next step." }
+      - { title: "Tracking from day one", text: "GA4 events for calls, form submissions, WhatsApp clicks and bookings, so you can see which pages produce enquiries." }
+      - { title: "Booking and quote flows", text: "Online booking, quote requests or appointment forms connected to the tools you already use, where your business needs them." }
+
+  - type: cards
+    nav: SEO & speed
+    alt: true
+    columns: 2
+    eyebrow: SEO and performance
+    heading: "SEO and speed built in from the first line of code"
+    intro: "Fixing SEO and speed after launch costs more than building them in. Both are part of every build, and both come from the same work I do in [technical SEO](/technical-seo) and [Local SEO](/local-seo-service)."
+    items:
+      - { title: "SEO built into the structure", text: "The site map is planned from keyword research, so every service and area you want to rank for has a page made for it.", bullets: ["Keyword-mapped service and location pages", "Title tags, meta descriptions and H1s", "LocalBusiness, Service, FAQPage and Breadcrumb schema", "XML sitemap, robots.txt and canonical tags", "Internal linking and clean URLs", "Website linked properly to your Google Business Profile"] }
+      - { title: "90+ mobile PageSpeed target", text: "Every build aims for a score of 90 or more on Google PageSpeed Insights for mobile, and passing Core Web Vitals for real users.", bullets: ["LCP of 2.5 seconds or less", "INP of 200 milliseconds or less", "CLS of 0.1 or less", "Modern image formats, sized for each screen", "Minimal JavaScript and no unused plugins", "Hosting and caching chosen for your audience"] }
+    body:
+      - "**About the 90+ target:** it is a target, measured before launch, not a guarantee for the life of the site. Third-party scripts added later (live chat, ad pixels, booking widgets, video embeds) are the usual reason a fast site slows down. I tell you the cost of each one before it goes in."
+
+  - type: cards
+    nav: Tech stack
+    columns: 3
+    eyebrow: Any tech stack
+    heading: "Built on the platform that fits your business"
+    intro: "I design and build on the major platforms. The choice depends on who will update the site, what it needs to do and your budget, and I will tell you if your current platform is fine as it is."
+    items:
+      - { title: WordPress, meta: "Most small businesses", text: "The best fit when you want to edit pages and publish posts yourself. Built with a lightweight theme or block editor, not a heavy page builder, so it stays fast.", bullets: ["Easy editing for owners and staff", "Huge plugin ecosystem, used sparingly", "Strong for blogs and service pages"] }
+      - { title: Shopify, meta: "Online stores", text: "For selling products online with payments, stock and shipping handled for you. Theme customisation focused on product pages and checkout.", bullets: ["Payments and inventory built in", "Fast, secure hosted checkout", "Product and collection SEO"] }
+      - { title: Webflow, meta: "Design-led brands", text: "Visual control with clean code and managed hosting. Good for service brands and agencies that want a distinctive design and simple editing.", bullets: ["Precise, custom layouts", "Built-in CMS for collections", "No plugins to maintain"] }
+      - { title: "Astro, Next.js & React", meta: "Maximum speed", text: "Custom-coded sites for businesses that want the fastest possible load times or features a CMS cannot handle. This site is built with Astro.", bullets: ["Static or server-rendered pages", "Headless CMS if you need editing", "Easiest route to high PageSpeed scores"] }
+      - { title: "Laravel & custom PHP", meta: "Web apps & portals", text: "For businesses that need logins, customer portals, booking logic or a custom dashboard behind the marketing site.", bullets: ["Custom features and integrations", "Databases and user accounts", "Built to grow with the business"] }
+      - { title: "Wix & Squarespace", meta: "Existing sites", text: "If you already run one of these, I can redesign and optimise within it, and tell you honestly when its limits are holding you back.", bullets: ["Redesign without migrating", "SEO and speed clean-up", "Migration plan if you outgrow it"] }
+
+  - type: steps
+    nav: Process
+    id: process
+    eyebrow: How it runs
+    heading: "From research to launch in six steps"
+    intro: "You see and approve each stage before the next one starts, so there are no surprises at the end."
+    items:
+      - { title: "Discovery & ICP research", text: "A call about your business and best customers, plus a review of your competitors, search demand, Google Business Profile and any analytics you have." }
+      - { title: "Site map & keyword plan", text: "The list of pages, what each one targets and how they link, agreed before design begins." }
+      - { title: "Copy & wireframes", text: "Page structure and messaging written around the buyer research, designed mobile-first and reviewed with you." }
+      - { title: "Design", text: "The visual design applied to your brand, with every screen checked on real phone sizes before desktop." }
+      - { title: "Build & optimise", text: "Development on the chosen platform, schema, tracking, image optimisation and speed work, then testing on real devices." }
+      - { title: "Launch & measure", text: "301 redirects from any old URLs, Search Console and GA4 set up, PageSpeed checked on the live site, and a walkthrough so you can edit it yourself." }
+
+  - type: compare
+    nav: Compare
+    eyebrow: How it compares
+    heading: "A template site versus a site designed for your customer"
+    table:
+      columns: ["Typical template site", "Designed for your ICP"]
+      highlight: 1
+      rows:
+        - { label: "Built around customer research", cells: ["no", "yes"] }
+        - { label: "Designed mobile-first", cells: ["Sometimes", "yes"] }
+        - { label: "Click-to-call and WhatsApp on every screen", cells: ["Sometimes", "yes"] }
+        - { label: "Keyword-mapped service and area pages", cells: ["no", "yes"] }
+        - { label: "LocalBusiness and Service schema", cells: ["no", "yes"] }
+        - { label: "90+ mobile PageSpeed target", cells: ["no", "yes"] }
+        - { label: "Call and form tracking in GA4", cells: ["no", "yes"] }
+        - { label: "Choice of platform", cells: ["Fixed", "WordPress, Shopify, Webflow or custom"] }
+
+  - type: prose
+    nav: Questions
+    eyebrow: Before you decide
+    heading: "Redesign, rebuild or leave it alone?"
+    blocks:
+      - heading: Do I need a new website or just fixes?
+        body:
+          - "Not every slow or quiet website needs replacing. If the structure is sound and the platform suits you, targeted fixes to speed, copy and calls to action can be the cheaper route. A rebuild makes sense when the site is built on a heavy theme, cannot be edited, or has no pages for the services you want to rank for."
+      - heading: Will a redesign hurt my Google rankings?
+        body:
+          - "It can, if URLs change without redirects or ranking content is removed. Every redesign I do maps old URLs to new ones with 301 redirects, keeps the content that ranks, and is checked in Search Console after launch."
+      - heading: How does the website help my Google Maps ranking?
+        body:
+          - "Google reads the website linked from your Business Profile when judging relevance. Service pages that match your categories, consistent name, address and phone, and LocalBusiness schema all support the listing. See [Google Business Profile optimization](/google-business-profile-optimization) for the profile side."
+
+pricing: none
+faqHeading: "Website Design for Small Business: Frequently Asked Questions"
+faqs:
+  - q: "How much does a small business website cost?"
+    a: "It depends on the number of pages, the platform and features such as booking, e-commerce or customer logins. Every project is quoted after a short discovery call, with the scope and price agreed in writing before any work starts."
+  - q: "How long does it take to design a small business website?"
+    a: "A typical small business site of 5 to 15 pages usually takes a few weeks from discovery to launch. Larger sites, online stores and custom features take longer. The main factor is how quickly content and feedback come back at each approval stage."
+  - q: "Which platform is best for a small business website?"
+    a: "For most small businesses that want to edit their own pages, WordPress. For online stores, Shopify. For design-led brands that want simple editing without plugins, Webflow. For the fastest possible site or custom features, a coded site in Astro, Next.js or Laravel. I recommend one after understanding how you will use the site."
+  - q: "Can you guarantee a 90+ PageSpeed score?"
+    a: "It is the target for every build, measured on mobile before launch. What I cannot control is what gets added afterwards: chat widgets, tracking pixels and video embeds all cost speed. I explain the impact of each before it is added."
+  - q: "Is the website mobile-friendly?"
+    a: "Yes. Every page is designed for phones first and then adapted for tablets and desktops, because most small business visitors arrive on a phone, often from Google Maps or a search."
+  - q: "What is ICP analysis and why does it matter for web design?"
+    a: "ICP stands for ideal customer profile: the type of customer you most want more of. Knowing who they are, what they search and what worries them decides what goes on the first screen, which proof to show and how the calls to action are worded."
+  - q: "Is SEO included in the website design?"
+    a: "On-page and technical SEO are part of every build: keyword-mapped pages, title tags, schema, sitemap, clean URLs and speed. Ongoing SEO after launch, such as content, links and Google Business Profile work, is a separate [Local SEO service](/local-seo-service)."
+  - q: "Can you redesign my existing website?"
+    a: "Yes, on its current platform or by migrating it. Old URLs are redirected so existing rankings are protected, and the content that already ranks is kept."
+  - q: "Will I be able to update the website myself?"
+    a: "Yes. The platform is chosen with that in mind, and you get a walkthrough of how to edit pages, add posts and change images after launch."
+  - q: "Do you work with businesses outside Bangladesh?"
+    a: "Yes. I am based in Bangladesh and design websites for small businesses here and abroad, working remotely across time zones."
+related: [technical, local-seo-service, gbp, cases, book]
+finalCta:
+  heading: "Get a website that brings in calls, not just visits"
+  text: "Book a free strategy call. Send your current site or Maps link, tell me who your best customers are, and you get a clear plan, platform recommendation and quote."
+  buttons:
+    - { label: Book a free strategy call, href: /book-strategy-call }
+    - { label: Contact me, href: /contact, style: ghost }
+card:
+  title: Website Design for Small Business
+  text: "Mobile-first websites built from customer research, with CRO, SEO and a 90+ PageSpeed target, on WordPress, Shopify, Webflow or custom code."
+order: 5

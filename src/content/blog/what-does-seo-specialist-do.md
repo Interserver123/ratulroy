@@ -22,7 +22,7 @@ faqs:
 
 An SEO specialist improves how often a business appears in Google search and Google Maps for the searches that bring customers. The work runs in a cycle: audit the website and Google Business Profile, fix technical problems, build relevant pages, strengthen reviews and citations, then measure calls and enquiries. For local businesses, the profile and Map Pack come first.
 
-Business owners rarely get a straight answer about what SEO work consists of. Partly because it varies, and partly because vagueness protects margins. This is the honest version: what the work is, roughly in the order it happens. It is written from the Local SEO side, because that is what I do; if the term is new to you, start with [what Local SEO is](/blog/what-is-local-seo-bangladesh).
+Business owners rarely get a straight answer about what SEO work consists of. Partly because it varies, and partly because vagueness protects margins. This is the honest version: what the work is, roughly in the order it happens. It is written from the Local SEO side, because that is what I do; if the term is new to you, start with [the complete Local SEO guide](/blog/local-seo-bangladesh-guide).
 
 ## Weeks one and two: the diagnosis
 

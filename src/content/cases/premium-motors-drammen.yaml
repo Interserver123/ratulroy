@@ -1,0 +1,118 @@
+title: "Premium Motors: Local SEO for a Car Dealer in Norway"
+description: "Norway local SEO case study: Premium Motors, a premium used-car dealer in Drammen, went from 380 to 2.09K Google clicks in 3 months with a brand-first strategy."
+breadcrumb:
+  - { label: Home, href: / }
+  - { label: Case Studies, href: /case-studies }
+  - { label: Premium Motors, href: /case-studies/premium-motors-drammen }
+eyebrow: "Case Study · Car Dealer · Drammen, Norway · Local SEO"
+h1: "Premium Motors: 5.5× More Google Clicks in the First 3 Months by Owning the Brand Search"
+em: "Owning the Brand Search"
+lead: "Premium Motors sells premium used cars from Drammen to buyers across the Oslo region. Buyers found the cars on Finn.no, then searched the dealer's name to decide if they could trust it, and that search went to everyone except the dealer. I built the campaign around winning that one moment first. In the first three months, clicks from Google went from 380 to 2,090."
+heroChips: ["Local SEO", "Norway", "Car dealer", "Brand-first strategy"]
+heroStats:
+  - { value: "2.09K", label: "Google clicks in 3 months (from 380)" }
+  - { value: "22.1K", label: "Impressions (from 3.28K)" }
+  - { value: "41%", label: "CTR on \"premium motors drammen\"" }
+heroImage: "cases/premiummotors-gsc-3month.png"
+ctas:
+  - { label: Get Free SEO Audit, href: "/#free-audit" }
+  - { label: See all case studies, href: /case-studies, style: ghost }
+intro:
+  - "**Client:** Premium Motors AS, a premium and luxury used-car dealer in Drammen, about 40 km south-west of Oslo, selling to buyers across the Oslo region. **Goal:** get found on Google directly instead of only through Finn.no, and turn the searches people already make for the dealer into visits and calls. **Work:** Google Business Profile setup and optimization, Norwegian (Bokmål) on-page SEO, Norwegian citations and technical fixes. **Timeline:** the first three months of work, compared with the three months before I started."
+sections:
+  - type: problems
+    eyebrow: "01 · Problem"
+    heading: "Why a busy dealer was almost invisible on Google"
+    intro: "Premium Motors was not short of interest. Its cars were being seen on Finn.no every day. The problem was what happened next, when a buyer left Finn and went to Google to check out the dealer."
+    items:
+      - { title: "Finn.no did all the work, and kept the buyer", text: "In Norway, used-car buyers start on Finn.no. Premium Motors' listings were there, but the website played no part in the journey, so every lead depended on a marketplace the dealer does not control." }
+      - { title: "The brand search leaked away", text: "Someone buying a premium car from a dealer they have never met does not just phone the seller. They google the dealer. Searches for \"Premium Motors\" and \"Premium Motors AS\" were answered by Finn, directories and company-register sites, not by the dealer's own website or profile." }
+      - { title: "A weak Google Business Profile", text: "The profile was missing or thin, so the panel that appears for a brand search had little to show and nothing that clearly said premium used cars in Drammen." }
+      - { title: "A website Google did not rank", text: "Thin pages, missing Norwegian keywords in titles and headings, and technical gaps meant the site barely appeared, even for its own name. 3.28K impressions in three months is very low for a dealer with stock on the market." }
+  - type: prose
+    alt: true
+    eyebrow: "02 · The disagreement"
+    heading: "The client wanted \"bruktbil Oslo\". I said no, not yet."
+    blocks:
+      - heading: "What the client asked for"
+        body:
+          - "The brief was the one I hear from almost every dealer: rank for the big generic searches, such as bruktbil Oslo, bilforhandler Oslo, and the brand-plus-model searches. That is where the search volume is, so on paper it is where the money is."
+      - heading: "Why I pushed back"
+        body:
+          - "Those results in Norway are owned by Finn.no, the large dealer groups and the manufacturers' own used-car programmes. A three-month-old campaign on a small site does not beat them, and spending the budget there would have shown the client nothing but impressions."
+          - "More importantly, that is not where a premium used-car sale is decided. The buyer has usually already found the car, most often on Finn. The deciding moment is the next search, the dealer's name, sometimes with \"AS\", \"Drammen\" or \"anmeldelser\" (reviews) added. If that search lands on a strong website, a complete Google profile and consistent company details, the buyer calls. If it lands on a directory or a review site, some of them do not."
+      - heading: "The controversial part"
+        body:
+          - "Most SEO advice says brand searches are \"free\" traffic you will get anyway, and that SEO budget belongs on non-brand keywords. For a high-ticket, trust-driven purchase I think that is wrong. You do not get brand traffic automatically. You get it only if you own every result for your name. So the first three months went on the brand and on Drammen, the city the dealer is actually in, not on Oslo."
+      - heading: "My read on \"Premium Motors AS\""
+        body:
+          - "\"Premium Motors AS\" earned 839 impressions on its own. Norwegians add AS (aksjeselskap, the limited-company suffix) when they want the company, not just a shop name, usually to check it is a real, registered business before sending a large payment. That is a trust search. It is why the legal name, address and organisation details had to match exactly across the website, the Google profile and the Norwegian directories."
+  - type: steps
+    eyebrow: "03 · Approach"
+    heading: "What I did for a Norwegian car dealer"
+    intro: "Every change was written in Norwegian Bokmål, for the way Norwegian buyers search, and checked in Google Search Console."
+    items:
+      - { title: "Google Business Profile", text: "Set up and optimized the profile on the Drammen address, with used-car-dealer categories, the full legal name and contact details, photos, opening hours and service descriptions, so a brand search shows a complete, trustworthy panel." }
+      - { title: "Norwegian on-page SEO", text: "Rewrote titles, headings and page copy in Bokmål around how buyers actually search: the brand, Premium Motors AS, bilforhandler Drammen and bruktbil terms, with Drammen and the Oslo region named on the pages, not just in the footer." }
+      - { title: "Norwegian citations", text: "Made the business name, address, phone and organisation details identical on Norway's own directories, such as Gule Sider, 1881 and Proff, because those are the sites that otherwise win the brand and AS searches." }
+      - { title: "Technical fixes and schema", text: "Fixed indexing and speed problems and added structured data describing the business as a car dealer, so Google can connect the website, the profile and the directories as one entity." }
+  - type: stats
+    eyebrow: "04 · Outcome"
+    heading: "Results after the first three months"
+    intro: "Google Search Console, last 3 months compared with the previous 3 months (before the work began)."
+    items:
+      - { title: "Google clicks, up from 380 (+450%)", value: "2.09K" }
+      - { title: "Impressions, up from 3.28K (+574%)", value: "22.1K" }
+      - { title: "Clicks on \"premium motors\"", value: "678" }
+      - { title: "CTR on \"premium motors drammen\"", value: "41%" }
+  - type: prose
+    alt: true
+    eyebrow: "05 · Reading the data honestly"
+    heading: "Why CTR and average position got slightly worse, and why that is fine"
+    blocks:
+      - heading: "The two numbers that went down"
+        body:
+          - "Average CTR fell from 11.6% to 9.5%, and average position moved from 10.5 to 11.4. I show this rather than crop it out. The site now appears for far more searches, 22.1K impressions against 3.28K, and most of the new ones are generic searches where it ranks lower. That pulls both averages down even while clicks grow 5.5×."
+      - heading: "Brand versus generic, in one table"
+        body:
+          - "The top queries show the strategy working. \"premium motors\" got 678 clicks from 2,056 impressions (33% CTR), \"premium motors as\" got 336 from 839 (40%) and \"premium motors drammen\" got 293 from 711 (41%). Compare \"bilforhandler drammen\": 1,123 impressions but only 12 clicks (about 1%)."
+          - "That last row is the generic keyword the client wanted. It is already showing up, because the brand and local foundation gave Google a reason to rank the site for Drammen. It is not yet earning clicks. That is the next phase, and it is now built on something."
+      - heading: "The next gap to close"
+        body:
+          - "\"premium motors as anmeldelser\" had 733 impressions and just 17 clicks. People are actively checking reviews, and those clicks are going to review sites, not to the dealer. Getting more genuine Google reviews from recent buyers, and making them visible, is the clearest next win."
+  - type: images
+    eyebrow: Real Screenshots
+    heading: "The data behind the result"
+    intro: "Unedited screenshots from Premium Motors' Google Search Console."
+    items:
+      - { title: "Google Search Console · 3-month comparison", text: "Last 3 months vs previous 3 months: clicks 2.09K vs 380, impressions 22.1K vs 3.28K, CTR 9.5% vs 11.6%, average position 11.4 vs 10.5.", image: "cases/premiummotors-gsc-3month.png" }
+      - { title: "Google Search Console · Top queries", text: "Brand searches (premium motors, premium motors as, premium motors drammen) bring most clicks; bilforhandler drammen and the review search show where the next growth is.", image: "cases/premiummotors-gsc-queries.png" }
+  - type: list
+    eyebrow: "06 · Learnings"
+    heading: "What this case study shows about SEO in Norway"
+    bullets:
+      - "**Finn.no is the starting point, not the competitor.** For a Norwegian dealer the marketplace creates the interest. SEO's first job is to win the search that comes after it."
+      - "**Brand search is earned, not free.** For a high-value purchase, owning every result for your own name is worth more in the first months than chasing generic volume."
+      - "**Write for Norwegian searchers.** Bokmål terms like bilforhandler, bruktbil and anmeldelser, plus the AS suffix, are how people actually search. Translated English keywords miss them."
+      - "**Rank where you are.** Drammen first, then the wider Oslo region. A real address in a smaller city beats a weak claim on the capital."
+      - "**Show the numbers that go down.** Falling CTR during fast impression growth is normal, and explaining it builds more trust than hiding it."
+    body:
+      - "The same profile-first method is behind the [461 calls from a rebuilt Google Business Profile](/case-studies/gbp-calls-growth). For the service itself, see [Local SEO services](/local-seo-service) and [Google Business Profile optimization](/google-business-profile-optimization)."
+showCases: true
+pricing: none
+related: [local-seo-service, gbp, cases, book]
+updated: 2026-12-03
+finalCta:
+  heading: "Selling high-value products where trust decides the sale?"
+  text: "Get a free audit of what Google shows when buyers search your business name, and where those clicks are going instead of to you."
+  buttons:
+    - { label: Get Free SEO Audit, href: "/#free-audit" }
+    - { label: Book Strategy Call, href: /book-strategy-call }
+card:
+  title: "Premium Motors: 5.5× More Google Clicks in 3 Months"
+  text: "A premium used-car dealer in Drammen, Norway, went from 380 to 2,090 Google clicks by owning its brand search before chasing generic keywords."
+  value: "+450%"
+  label: "Google clicks in 3 months"
+  category: "Local SEO · Norway"
+  image: "cases/premiummotors-gsc-3month.png"
+order: 1.5

@@ -1,0 +1,120 @@
+title: "RegUp: SEO for a New UK Vehicle Check Website"
+description: "UK SEO case study: RegUp, a new vehicle check site, grew from 69 to 566 Google clicks and 8.02K to 88.4K impressions in 3 months by skipping head terms."
+breadcrumb:
+  - { label: Home, href: / }
+  - { label: Case Studies, href: /case-studies }
+  - { label: RegUp, href: /case-studies/regup-uk-vehicle-check }
+eyebrow: "Case Study · Vehicle Checks · United Kingdom · Organic SEO"
+h1: "RegUp: From a Brand-New Domain to 1,600+ Ranking Keywords in Six Months"
+em: "1,600+ Ranking Keywords"
+lead: "RegUp is a new UK vehicle check website: a free check by registration, with a paid full history report. It launched into one of the most crowded niches on Google UK, against GOV.UK and long-established check brands, with zero authority. I ignored the giant keywords everyone else chases and built one page for each check people actually need. In the last three months, Google clicks grew from 69 to 566."
+heroChips: ["Organic SEO", "United Kingdom", "New domain", "Long-tail strategy"]
+heroStats:
+  - { value: "566", label: "Google clicks in 3 months (from 69)" }
+  - { value: "88.4K", label: "Impressions (from 8.02K)" }
+  - { value: "1.6K", label: "Ranking keywords (Semrush)" }
+heroImage: "cases/regup-gsc-domain-3month.png"
+ctas:
+  - { label: Get Free SEO Audit, href: "/#free-audit" }
+  - { label: See all case studies, href: /case-studies, style: ghost }
+intro:
+  - "**Client:** RegUp, a UK vehicle check website offering free checks by registration number and a paid full vehicle history report. **Goal:** build organic search traffic from nothing for a brand-new domain, and send it to the free checks that lead to paid reports. **Work:** one dedicated page per check type, informational content and technical SEO. **Timeline:** from June 2026, with results compared over the last three months against the three months before."
+sections:
+  - type: problems
+    eyebrow: "01 · Problem"
+    heading: "Why a new car check site had no chance on the obvious keywords"
+    intro: "Vehicle checks are a huge search market in the UK. Used-car buyers routinely check a car before buying, and owners check their own tax, MOT and insurance group. That is exactly why the obvious keywords are out of reach for a new site."
+    items:
+      - { title: "A brand-new domain with no authority", text: "RegUp started with no rankings, no traffic and no history. Google had no reason yet to trust it over anyone else, and even today its Semrush Authority Score is only 12." }
+      - { title: "GOV.UK owns the biggest searches", text: "\"check mot history\" (450K searches a month) and the road tax checks are answered by the official GOV.UK services. No commercial site displaces the government for those, whatever it spends." }
+      - { title: "Established check brands own the rest", text: "The commercial \"car check\" and \"reg check\" results belong to brands that have been ranking for years, with authority a new domain cannot match in its first months." }
+      - { title: "One tool cannot rank for everything", text: "A single reg-lookup box on the homepage gives Google one page to rank for mileage, insurance group, tax, MOT, emissions and valuation at once. In practice it ranks for none of them." }
+  - type: prose
+    alt: true
+    eyebrow: "02 · The controversial call"
+    heading: "I told the client to forget \"check MOT history\""
+    blocks:
+      - heading: "The tempting keyword"
+        body:
+          - "\"check mot history\" has around 450,000 searches a month. Every vehicle check site wants it, and on paper it is worth more than everything else on this page combined. The usual advice is to build your best page for it and grind towards page one."
+      - heading: "Why I said no"
+        body:
+          - "The first results are the official GOV.UK service, and the people searching it mostly want that service, which is free and authoritative. A new domain spending its first months on that keyword would show the client almost nothing. RegUp does appear for it today, around position 27, as a side effect of the rest of the work. It was never the target."
+      - heading: "What I targeted instead"
+        body:
+          - "Checks where the searcher wants a tool, GOV.UK has no dedicated answer, and keyword difficulty is low. Mileage searches such as \"check car mileage\" (KD 9) and \"mileage checker\" (KD 13). Insurance group searches such as \"car insurance group checker\" (3.6K searches a month, KD 25). Valuation, emissions and ULEZ checks. Each is small next to 450K. Together they form hundreds of searches a new site can actually win."
+  - type: steps
+    eyebrow: "03 · Approach"
+    heading: "How the site was built to rank"
+    intro: "Three workstreams, all aimed at making each type of check a clear, separate answer Google can rank."
+    items:
+      - { title: "One page per check", text: "Dedicated pages for each check people search for: mileage check, MOT check, road tax, insurance group, ULEZ and clean air zones, car emissions, vehicle tax band and running costs, valuation and the free car check. Each page targets its own cluster of searches instead of competing with the others." }
+      - { title: "Informational content", text: "Guides that answer the questions around the checks, such as how to check road tax and the average car mileage per year in the UK, linking back to the matching tool page." }
+      - { title: "Technical SEO", text: "Indexing, internal linking between related checks and guides, structured data and page speed, so a new site's pages are crawled, understood and served quickly." }
+  - type: stats
+    eyebrow: "04 · Outcome"
+    heading: "Results from a standing start"
+    intro: "Google Search Console, last 3 months compared with the previous 3 months, plus Semrush data from 3 December 2026."
+    items:
+      - { title: "Google clicks, up from 69 (8.2×)", value: "566" }
+      - { title: "Impressions, up from 8.02K (11×)", value: "88.4K" }
+      - { title: "Average position, from 23.4", value: "16.4" }
+      - { title: "Pages cited in AI search", value: "14" }
+  - type: prose
+    alt: true
+    eyebrow: "05 · Reading the data honestly"
+    heading: "What is working, and what is not yet"
+    blocks:
+      - heading: "The keyword curve"
+        body:
+          - "Semrush shows RegUp ranking for almost nothing until June 2026, then climbing steadily to about 1,600 organic keywords by December, with no plateau yet. That shape, rather than one spike, is what a working page structure looks like."
+      - heading: "Why CTR dropped to 0.6%"
+        body:
+          - "CTR fell from 0.9% to 0.6% while clicks grew more than eightfold. The reason is visible in the keyword data: most rankings sit between positions 11 and 20, on page two, where impressions are counted but few people click. Average position improving from 23.4 to 16.4 is the leading indicator. Clicks follow as those pages move onto page one."
+      - heading: "Where it already wins"
+        body:
+          - "Where the competition is softer, RegUp already reaches the top: position 1 for \"reg car check\" and position 2 for \"stolen vehicle check\" (Semrush, worldwide). A road-tax guide ranks around 18 for \"check road tax\", a 90.5K-search keyword."
+      - heading: "Early AI search visibility"
+        body:
+          - "Semrush counts 14 RegUp pages cited in AI answers: 6 in Google AI Overviews, 4 in ChatGPT, 4 in Gemini and 1 in AI Mode. Clear, single-purpose pages that answer one question are exactly what these systems quote. It is early, but it comes from the same structure."
+      - heading: "A note on the October spike"
+        body:
+          - "Semrush's traffic estimate shows a sharp spike in early October 2026. Search Console does not show it, so I treat it as estimate noise, not a result. Semrush figures here are estimates. Search Console is the measured data."
+  - type: images
+    eyebrow: Real Screenshots
+    heading: "The data behind the result"
+    intro: "Unedited screenshots from RegUp's Google Search Console and Semrush."
+    items:
+      - { title: "Google Search Console · 3-month comparison", text: "Last 3 months vs previous 3 months: clicks 566 vs 69, impressions 88.4K vs 8.02K, CTR 0.6% vs 0.9%, average position 16.4 vs 23.4.", image: "cases/regup-gsc-domain-3month.png" }
+      - { title: "Semrush · Organic keywords", text: "Ranking keywords climbing from near zero in June 2026 to about 1.7K by December 2026.", image: "cases/regup-semrush-keywords.png" }
+      - { title: "Semrush · Domain overview", text: "Authority Score 12, 1.6K organic keywords, 2.8K estimated organic traffic, AI visibility with 14 cited pages.", image: "cases/regup-semrush-overview.png" }
+      - { title: "Semrush · Top organic keywords", text: "Position 1 for reg car check and 2 for stolen vehicle check; head terms like check mot history and check road tax at positions 18 to 27.", image: "cases/regup-semrush-top-keywords.png" }
+  - type: list
+    eyebrow: "06 · Learnings"
+    heading: "What this case study shows about SEO for a new site"
+    bullets:
+      - "**Intent beats volume on a new domain.** Low-difficulty, tool-intent searches like mileage and insurance group checks are winnable in months. A 450K head term owned by the government is not."
+      - "**One check, one page.** Every distinct job a visitor wants done deserves its own page. A single homepage tool competes with itself and ranks for nothing."
+      - "**Compete where GOV.UK is weak.** The government owns MOT and tax lookups. It does not offer an insurance group or valuation check, and that is where a commercial site has room."
+      - "**Page two is a pipeline, not a failure.** Falling CTR alongside a rising average position means pages are queuing for page one."
+      - "**Structure feeds AI search too.** Single-purpose pages that answer one question clearly are the pages AI Overviews and ChatGPT cite."
+    body:
+      - "For the technical side of this work, see [technical SEO](/technical-seo). For another organic build from near zero, read the [data-driven growth case study](/case-studies/data-driven-organic-growth), or see how I approach [AI search visibility](/generative-engine-optimization)."
+showCases: true
+pricing: none
+related: [technical, geo, cases, book]
+updated: 2026-12-03
+finalCta:
+  heading: "Launching a site into a crowded niche?"
+  text: "Get a free audit that shows which keywords you can realistically win in the next six months, and which ones to leave alone."
+  buttons:
+    - { label: Get Free SEO Audit, href: "/#free-audit" }
+    - { label: Book Strategy Call, href: /book-strategy-call }
+card:
+  title: "RegUp: 8.2× More Google Clicks for a New UK Site"
+  text: "A brand-new UK vehicle check website grew from 69 to 566 Google clicks in three months by skipping the head terms and building one page per check."
+  value: "11×"
+  label: "Google impressions in 3 months"
+  category: "Organic SEO · UK"
+  image: "cases/regup-semrush-keywords.png"
+order: 1.7

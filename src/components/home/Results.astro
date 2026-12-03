@@ -24,17 +24,15 @@ const { cta = true } = Astro.props as { cta?: boolean };
   <div class="container">
     <div class="res-head" data-reveal>
       <div>
-        <p class="eyebrow">Proof · Client-approved screenshots</p>
+        <p class="eyebrow">Proof · Dashboard screenshots</p>
         <h2 id="results-title">Local SEO results from <span class="em">Search Console and Business Profile.</span></h2>
         <p>
           Website SEO and Google Business Profile results taken straight from Google Search Console,
-          GBP Insights and geo-grid trackers. Brand details are masked to protect clients; the
-          numbers are real.
+          GBP Insights and geo-grid trackers. Some client names are hidden at their request; the
+          numbers are unedited.
         </p>
         <ul class="chips">
           <li class="chip">Verified GSC &amp; GBP data</li>
-          <li class="chip chip--green">NDA-safe previews</li>
-          <li class="chip chip--line">Client identities protected</li>
         </ul>
       </div>
     </div>
@@ -114,25 +112,11 @@ const { cta = true } = Astro.props as { cta?: boolean };
       <img alt="" width="1600" height="1000" data-lightbox-img />
     </dialog>
     <p class="res-disclaimer">
-      All screenshots are exported from authenticated Google Search Console and Google Business
-      Profile dashboards. Brand names, URLs and account identifiers are intentionally blurred under
-      client NDA. Full unblurred reports are shared privately on request.
+      All screenshots come from Google Search Console and Google Business Profile dashboards I
+      manage. Where a client asked to stay anonymous, their name is hidden; full reports are shared
+      privately on request.
     </p>
 
-    <figure class="quote card" data-reveal>
-      <span class="stars" aria-hidden="true">★★★★★</span>
-      <blockquote>
-        <p>
-          “Ratul rebuilt our entire local SEO foundation, GBP, citations, on-page, and Maps signals.
-          Within months we moved from <span class="em">page two to the top of the map pack</span>
-          and our phone stopped going quiet.”
-        </p>
-      </blockquote>
-      <figcaption>
-        <span class="quote__avatar" aria-hidden="true">SB</span>
-        <span><strong>Verified Client</strong><br />Service business owner · Identity protected under NDA</span>
-      </figcaption>
-    </figure>
   </div>
 </section>
 
@@ -482,44 +466,6 @@ const { cta = true } = Astro.props as { cta?: boolean };
     font-size: 0.82rem;
     color: var(--dim);
     max-width: 860px;
-  }
-
-  .quote {
-    margin: 64px auto 0;
-    max-width: 860px;
-    text-align: center;
-    padding: clamp(28px, 5vw, 52px);
-    box-shadow: var(--shadow-lg);
-  }
-  .quote blockquote {
-    margin: 14px 0 22px;
-  }
-  .quote p {
-    margin: 0;
-    font-size: clamp(1.25rem, 2.6vw, 1.8rem);
-    line-height: 1.4;
-    letter-spacing: -0.02em;
-    font-weight: 500;
-    color: var(--ink);
-  }
-  .quote figcaption {
-    display: inline-flex;
-    gap: 12px;
-    align-items: center;
-    text-align: left;
-    font-size: 0.85rem;
-  }
-  .quote__avatar {
-    flex-shrink: 0;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: #fff;
-    background: var(--accent);
   }
 
   .audit2 {

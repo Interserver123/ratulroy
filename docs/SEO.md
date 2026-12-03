@@ -68,8 +68,6 @@ All routes: rendering = SSG (prerendered). Generated from the production build.
 | `/blog/local-seo-vs-traditional-seo` | SSG | index | https://ratulroy.com/blog/local-seo-vs-traditional-seo | content/blog |
 | `/blog/seo-specialist-vs-agency-bangladesh` | SSG | index | https://ratulroy.com/blog/seo-specialist-vs-agency-bangladesh | content/blog |
 | `/blog/what-does-seo-specialist-do` | SSG | index | https://ratulroy.com/blog/what-does-seo-specialist-do | content/blog |
-| `/blog/what-is-local-seo-bangladesh` | SSG | index | https://ratulroy.com/blog/what-is-local-seo-bangladesh | content/blog |
-| `/blog/why-local-seo-important-bangladesh` | SSG | index | https://ratulroy.com/blog/why-local-seo-important-bangladesh | content/blog |
 | `/blog/why-my-business-not-showing-google-maps` | SSG | index | https://ratulroy.com/blog/why-my-business-not-showing-google-maps | content/blog |
 | `/blog/youngest-seo-expert-bangladesh-story` | SSG | index | https://ratulroy.com/blog/youngest-seo-expert-bangladesh-story | content/blog |
 | `/book-strategy-call` | SSG | index | https://ratulroy.com/book-strategy-call | content/pages |
