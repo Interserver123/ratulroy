@@ -39,7 +39,7 @@ const tier = z.object({
 
 // A page is a list of sections; each section type has its own designed layout.
 const section = z.object({
-  type: z.enum(["cards", "steps", "list", "prose", "stats", "problems", "pricing", "quotes", "cta", "images", "links", "compare", "timeline", "factors", "audit", "journey"]),
+  type: z.enum(["cards", "steps", "list", "prose", "stats", "problems", "pricing", "quotes", "cta", "images", "links", "compare", "timeline", "factors", "audit", "journey", "match"]),
   nav: z.string().optional(), // short label for the sticky in-page nav
   id: z.string().optional(),
   eyebrow: z.string().optional(),
