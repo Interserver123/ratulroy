@@ -2,7 +2,7 @@
 export const site = {
   name: "Ratul Roy",
   url: "https://ratulroy.com",
-  tagline: "Local SEO · BD",
+  tagline: "Local SEO Expert",
   phone: "+8801866820758",
   phoneHref: "tel:+8801866820758",
   email: "hello@ratulroy.com",

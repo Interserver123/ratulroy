@@ -17,7 +17,7 @@ import { faqs, services } from "../data/home";
 
 const title = "Local SEO Expert in Bangladesh | Ratul Roy";
 const description =
-  "Ratul Roy, Local SEO expert in Bangladesh: Google Maps ranking, Google Business Profile optimization and AI search for local businesses. From $299, no lock-in.";
+  "Ratul Roy is an SEO expert in Bangladesh specialising in Local SEO: Google Maps ranking, Business Profile optimization and AI search. From $299, no lock-in.";
 
 const url = `${site.url}/`;
 const personId = `${site.url}/#ratul`;
@@ -48,7 +48,8 @@ const schema = [
     "@id": personId,
     name: "Ratul Roy",
     url,
-    jobTitle: "Local SEO Specialist",
+    jobTitle: "Local SEO Expert",
+      hasOccupation: { "@type": "Occupation", name: "SEO Expert", occupationLocation: { "@type": "Country", name: "Bangladesh" } },
     email: `mailto:${site.email}`,
     telephone: site.phone,
     alumniOf: { "@type": "CollegeOrUniversity", name: "Islamic University" },
@@ -56,7 +57,9 @@ const schema = [
     knowsLanguage: languages,
     nationality: { "@type": "Country", name: site.country },
     sameAs: sameAs(),
+    description: "SEO expert in Bangladesh specialising in Local SEO: Google Maps rankings, Google Business Profile optimization and AI search visibility for service businesses.",
     knowsAbout: [
+      "Search engine optimization",
       "Local SEO",
       "Google Business Profile optimization",
       "Google Maps ranking",
