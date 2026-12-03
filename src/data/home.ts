@@ -185,9 +185,9 @@ export const whyPoints = [
 ];
 
 export const aggregates = [
-  { value: "1.4M+", label: "Organic clicks generated" },
-  { value: "68M+", label: "Search impressions earned" },
-  { value: "+200%", label: "Avg. inbound call growth" },
+  { value: "1M+", label: "Organic clicks generated" },
+  { value: "55M+", label: "Search impressions earned" },
+  { value: "+205%", label: "GBP calls, year over year (one client)" },
   { value: "Top 1-3", label: "Map pack rankings achieved" },
 ];
 
@@ -212,17 +212,9 @@ export const results: Result[] = [
     tags: ["Organic SEO", "Search Console", "Website Ranking"],
   },
   {
-    period: "24 months",
-    title: "Scaled Search Visibility",
-    image: "results/website/website-result-2.png",
-    metric: "1.35M clicks · 64M impressions",
-    text: "Compounding impressions and clicks growth from improved indexation, internal linking and search intent-aligned content.",
-    tags: ["Organic Growth", "Technical SEO", "Content"],
-  },
-  {
     period: "6 months",
     title: "Early Organic Lift-Off",
-    image: "results/website/website-result-3.png",
+    image: "cases/techictalk-gsc.png",
     metric: "6.13K clicks · 376K impressions",
     text: "Compounding clicks and impressions growth on a new site after technical SEO foundations, on-page optimization and consistent topical publishing.",
     tags: ["Technical SEO", "On-Page SEO", "Search Console"],
@@ -263,24 +255,6 @@ export const results: Result[] = [
 
 export const gbpResults: Result[] = [
   {
-    period: "Geo-grid scan",
-    title: "Service-Area Map Pack Coverage",
-    metric: "Rank 1 across almost the whole grid",
-    text: "Geo-grid scan of a Dallas service business showing first-position Map Pack rankings across its service area.",
-    tags: ["Geo-Grid", "Google Maps", "Service Area"],
-    image: "results/gbp/gbp-result-1.jpg",
-    source: "Geo-grid tracker",
-  },
-  {
-    period: "Apr–Aug 2024",
-    title: "Calls From Business Profile",
-    metric: "461 calls in 5 months",
-    text: "Call volume from Google Business Profile climbing month over month after a full GBP and local SEO rebuild.",
-    tags: ["GBP Calls", "Lead Growth", "Local SEO"],
-    image: "results/gbp/gbp-result-3.jpeg",
-    source: "GBP Insights",
-  },
-  {
     period: "Jul–Nov 2025",
     title: "Education Academy Discovery",
     metric: "10,107 profile views · 4,461 searches",
@@ -296,15 +270,6 @@ export const gbpResults: Result[] = [
     text: "Profile views and search appearances both up 67.7% compared with the same period a year earlier.",
     tags: ["YoY Growth", "Profile Views", "GBP"],
     image: "results/gbp/gbp-result-6.png",
-    source: "GBP Insights",
-  },
-  {
-    period: "vs Sep 2023",
-    title: "Clinic Profile Visibility Lift",
-    metric: "3,647 views (+175.7%) · 1,845 searches (+239.8%)",
-    text: "A physiotherapy profile more than doubling both views and search appearances against its earlier baseline.",
-    tags: ["Healthcare", "Search Appearances", "GBP"],
-    image: "results/gbp/gbp-result-2.webp",
     source: "GBP Insights",
   },
   {
@@ -411,59 +376,6 @@ export const industries = [
   { title: "Dental Clinics", href: "/industries/dental-seo", text: "Fill the chair with root canal, scaling, braces, implant and emergency dentist searches." },
 ];
 
-export const guides = [
-  {
-    title: "Local SEO in Bangladesh: The Complete Guide for Local Businesses",
-    href: "/blog/local-seo-bangladesh-guide",
-    text: "Everything a business in Bangladesh needs to know about ranking on Google Maps: how Google decides, the problems specific to Bangladeshi addresses and searches, and what to fix first.",
-    minutes: 16,
-  },
-  {
-    title: "What Is Local SEO? A Practical Guide for Bangladesh Businesses",
-    href: "/blog/what-is-local-seo-bangladesh",
-    text: "Local SEO is not advertising and it is not a trick. Here is what it actually is, what it is made of, and which businesses in Bangladesh need it most.",
-    minutes: 11,
-  },
-  {
-    title: "How Local SEO Works: Rank Higher on Google Maps",
-    href: "/blog/local-seo-helps-businesses-rank-google-maps",
-    text: "How Google picks the three businesses in the Map Pack, what actually moves rankings, and the parts that work differently in Bangladesh.",
-    minutes: 12,
-  },
-  {
-    title: "Why Local SEO Is Important for Businesses in Bangladesh",
-    href: "/blog/why-local-seo-important-bangladesh",
-    text: "Your customers are already searching. Here is why showing up for them matters more than most marketing, and the honest cases where Local SEO is not the priority.",
-    minutes: 10,
-  },
-  {
-    title: "Local SEO vs Traditional SEO: What's the Difference?",
-    href: "/blog/local-seo-vs-traditional-seo",
-    text: "They share a name and some techniques, but they rank different things for different searches. Here is how to tell which one your business needs, and in what order.",
-    minutes: 11,
-  },
-  {
-    title: "Local SEO vs Google Ads: Which Is Better for Bangladesh Businesses?",
-    href: "/blog/local-seo-vs-google-ads-bangladesh",
-    text: "Ads buy attention by the click; Local SEO builds a position you keep. Here is how they compare on cost, speed and trust, and when each is the right call.",
-    minutes: 12,
-  },
-  {
-    title: "How Much Does SEO Cost in Bangladesh? Local SEO Pricing",
-    href: "/blog/local-seo-cost-bangladesh",
-    text: "What Local SEO actually costs here, what pushes the number up or down, and how to tell whether a quote buys real work or just activity.",
-    minutes: 11,
-  },
-  {
-    title: "How Long Does Local SEO Take to Work in Bangladesh?",
-    href: "/blog/how-long-local-seo-takes-bangladesh",
-    text: "Some changes show within weeks; competitive areas take months. Here is a realistic month-by-month timeline and the factors that make it faster or slower.",
-    minutes: 10,
-  },
-];
-
-// Only FAQs with an answer are shown on the page and in FAQPage schema.
-// Answers are plain text (no inline markdown): the FAQ component and schema print them as-is.
 export const faqs: { q: string; a: string }[] = [
   {
     q: "What is Local SEO and why do I need it for my business?",

@@ -160,7 +160,10 @@ if (kind === "service" || kind === "industry") {
           hasOfferCatalog: { "@type": "OfferCatalog", name: `${d.eyebrow ?? d.h1} packages`, itemListElement: offers },
           offers: { "@type": "AggregateOffer", priceCurrency: "USD", lowPrice: "299", offerCount: offers.length },
         }
-      : { offers: { "@type": "Offer", priceCurrency: "USD", price: "299", description: "Packages start from $299" } }),
+      : // only claim the $299 floor on pages that actually state it
+        JSON.stringify(d).includes("$299")
+        ? { offers: { "@type": "Offer", priceCurrency: "USD", price: "299", description: "Packages start from $299" } }
+        : {}),
     ...(d.entities.length ? { about: d.entities.map((e) => ({ "@type": "Thing", name: e.name, sameAs: e.sameAs })) } : {}),
   });
 }

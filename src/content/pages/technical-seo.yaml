@@ -9,7 +9,7 @@ h1: "Technical SEO Service That Removes What Is Blocking Your Rankings"
 em: "Removes What Is Blocking"
 lead: "Crawling, indexing, Core Web Vitals, structured data and site architecture fixed, so the content and local signals you already have can actually count. Diagnosed by me, fixed directly or specified for your developer."
 heroChips: ["Audit or done-for-you", "Developer-ready specs", "From $299"]
-heroImage: "results/website/website-result-3.png"
+heroImage: "cases/techictalk-gsc.png"
 heroStats:
   - { value: "6", label: "Areas covered" }
   - { value: "5", label: "Step process" }

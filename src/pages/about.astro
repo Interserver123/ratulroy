@@ -28,7 +28,7 @@ const portrait = Object.values(portraits)[0]?.default;
 const shareImg = portrait ? await getImage({ src: portrait, width: 1000, format: "jpg" }) : undefined;
 const imageUrl = shareImg ? new URL(shareImg.src, site.url).href : undefined;
 
-const title = "About Ratul Roy: Background, Experience & Clients";
+const title = "About Ratul Roy, SEO Expert in Bangladesh";
 const description =
   "Ratul Roy is a Local SEO Expert in Bangladesh and founder of DigiPolli. Fiverr Level 2, 4.9 from 243 reviews. Google Maps, GBP and AI search.";
 const url = `${site.url}/about`;
@@ -51,7 +51,8 @@ const schema = [
     name: "Ratul Roy",
     url: site.url + "/",
     ...(imageUrl ? { image: imageUrl } : {}),
-    jobTitle: "Local SEO Specialist",
+    jobTitle: "Local SEO Expert",
+      hasOccupation: { "@type": "Occupation", name: "SEO Expert", occupationLocation: { "@type": "Country", name: "Bangladesh" } },
     description:
       "Local SEO expert in Bangladesh and founder of DigiPolli. Helps service businesses in Bangladesh and worldwide improve Google Maps visibility, Google Business Profile performance, website SEO and qualified inbound calls.",
     email: `mailto:${site.email}`,
@@ -100,9 +101,9 @@ const pin =
         <nav class="crumbs" aria-label="Breadcrumb" data-reveal>
           <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">About</span>
         </nav>
-        <p class="eyebrow" data-reveal>About Ratul Roy</p>
+        <p class="eyebrow" data-reveal>About · SEO Expert in Bangladesh</p>
         <h1 id="about-title" data-reveal style="--d:1">
-          The Local SEO specialist behind <span class="em">the ranking system</span>
+          Hi, I'm Ratul Roy. <span class="em">I get local businesses found.</span>
         </h1>
         <p class="lead" data-reveal style="--d:2">
           I'm Ratul Roy, a Local SEO expert in Bangladesh. I help local service businesses improve

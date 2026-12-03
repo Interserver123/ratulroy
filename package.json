@@ -21,10 +21,11 @@
     "backend:test": "node scripts/backend-test.mjs",
     "messenger:mock": "node scripts/messenger-mock.mjs",
     "messenger:test": "node scripts/messenger-test.mjs",
-    "messenger:dev": "npx wrangler pages dev dist --port 8788 --compatibility-date 2026-09-01 --d1 DB=00000000-0000-0000-0000-000000000000 --binding IP_SALT=local-dev-salt --binding SETUP_KEY=my-secret-setup-key --binding META_GRAPH_BASE=http://127.0.0.1:8795 --binding OPENROUTER_BASE=http://127.0.0.1:8795/api/v1 --binding CRON_SECRET=cron-test-secret",
+    "messenger:dev": "npx wrangler pages dev dist --port 8788 --compatibility-date 2026-09-01 --d1 DB=00000000-0000-0000-0000-000000000000 --binding IP_SALT=local-dev-salt --binding SETUP_KEY=my-secret-setup-key --binding META_GRAPH_BASE=http://127.0.0.1:8795 --binding OPENROUTER_BASE=http://127.0.0.1:8795/api/v1 --binding CRON_SECRET=cron-test-secret --binding RESEND_API_KEY=re-test-key --binding \"MAIL_FROM=Lead desk <admin@example.com>\" --binding MAIL_API_BASE=http://127.0.0.1:8795",
     "schema:gen": "node scripts/gen-schema.mjs",
     "booking:test": "node scripts/booking-test.mjs",
-    "audits:test": "node scripts/audits-test.mjs"
+    "audits:test": "node scripts/audits-test.mjs",
+    "reset:test": "node scripts/password-reset-test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",

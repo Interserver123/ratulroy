@@ -65,7 +65,10 @@ Indexes: `(status, created_at)`, `(email)`, `(created_at)`, `(next_follow_up)`.
 `id`, `user_id` → admin_users (CASCADE), `token_hash` (SHA-256 of the cookie token, UNIQUE), `created_at`, `expires_at`, `ip_hash`, `user_agent`.
 
 ### `login_attempts`
-`id`, `ip_hash`, `email`, `created_at`, `success`. Used for rate limiting (5 failures / 15 min / IP).
+`id`, `ip_hash`, `email`, `created_at`, `success`. Used for rate limiting (5 failures / 15 min / IP). Failed resets count toward the same limit; reset-link requests are tagged `forgot` (5 / 15 min / IP).
+
+### `password_resets`
+`id`, `user_id` → admin_users (CASCADE), `token_hash` (SHA-256 of the emailed token, UNIQUE), `created_at`, `expires_at` (30 min), `used_at`, `ip_hash`. One use per link; at most 3 links per account per hour.
 
 ## 4. API
 
@@ -73,6 +76,9 @@ Indexes: `(status, created_at)`, `(email)`, `(created_at)`, `(next_follow_up)`.
 |---|---|---|
 | `POST /api/leads` | public | Validate, honeypot, rate-limit (5 / 10 min / IP), store, optional webhook notify |
 | `POST /api/admin/login` | — | Email + password → `__Host-rr_session` cookie (HttpOnly, Secure, SameSite=Strict, 7 days) |
+| `GET /api/admin/forgot` | — | Which reset options are configured: `{ email, recovery }` |
+| `POST /api/admin/forgot` | — | `{ email }` → emails a 30-minute one-time link to `/admin#reset=<token>`. Always answers 200, so it never reveals whether an account exists |
+| `POST /api/admin/reset` | — | `{ token, password }` (from the email) or `{ email, key, password }` (with `SETUP_KEY`). Sets the password, signs out every session for that account, signs this browser in |
 | `POST /api/admin/logout` | session | Deletes session |
 | `GET /api/admin/me` | session | Current user |
 | `GET /api/admin/stats` | session | Totals, by status, by form, by source, last 30 days per day, top pages, follow-ups due |
@@ -104,7 +110,16 @@ Until these steps are done the site works exactly as before: `/api/leads` answer
    - `SETUP_KEY` = a private word or phrase only you know (needed once, in step 5).
 4. **Redeploy:** *Deployments* → latest deployment → *…* → *Retry deployment*. The project must be deploying the branch that contains this code.
 5. **Create your login:** open `https://ratulroy.com/admin` → "Create your account" → enter the `SETUP_KEY`, your name, email and a password (12+ characters). This page locks itself permanently once an account exists.
-6. Optional: delete the `SETUP_KEY` secret afterwards. Optional: `NOTIFY_WEBHOOK_URL` secret for Slack/Discord/Google Chat pings on new leads. Optional extra lock: Cloudflare Zero Trust → Access on `ratulroy.com/admin*`.
+6. Keep the `SETUP_KEY` secret: it is also the fallback way to reset a forgotten password (see below). Optional: Optional: `NOTIFY_WEBHOOK_URL` secret for Slack/Discord/Google Chat pings on new leads. Optional extra lock: Cloudflare Zero Trust → Access on `ratulroy.com/admin*`.
+
+### Forgot password
+
+The sign-in screen has a **Forgot password?** link with two ways back in:
+
+- **Email link (recommended):** create a free account at resend.com, verify `ratulroy.com` under *Domains* (it gives you DNS records to add in Cloudflare DNS), create an API key, then add two secrets in the Pages project: `RESEND_API_KEY` = the key, `MAIL_FROM` = `Ratul Roy <admin@ratulroy.com>`. Redeploy. Optional: `SITE_URL` = `https://ratulroy.com` so links always point at the main domain.
+- **Setup key:** works whenever `SETUP_KEY` is set. Enter your login email, the setup key and a new password. Cloudflare can't show a saved secret again, so if you've lost it, save a new value for `SETUP_KEY` and redeploy first.
+
+With neither configured, the screen says so; the command-line fallback is `scripts/admin-user.mjs` (rerun it with the same email to set a new hash).
 
 Command-line alternative (developers): `npx wrangler d1 create ratulroy-leads`, put the id in `wrangler.backend.toml`, `npm run backend:migrate:remote`, then create users with `scripts/admin-user.mjs` + `wrangler d1 execute`.
 
@@ -119,6 +134,8 @@ node scripts/admin-user.mjs test@ratulroy.com 'local-test-password-123' "Test Ad
 npx wrangler d1 execute ratulroy-leads --local -c wrangler.backend.toml --file /tmp/a.sql
 npm run backend:dev            # http://127.0.0.1:8788 (site + /api + local D1)
 npm run backend:test           # 27 end-to-end API checks (creates and deletes its own test data)
+npm run messenger:mock & npm run messenger:dev   # mock Meta/OpenRouter/Resend + local server
+npm run reset:test             # 19 forgot-password checks (run at most every 15 min: real rate limits)
 npm test                       # build + SEO check (fails if /admin leaks into sitemap/llms/links or loses noindex)
 ```
 

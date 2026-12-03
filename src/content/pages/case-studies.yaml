@@ -11,7 +11,7 @@ ctas:
   - { label: Get Free Local SEO Audit, href: "/#free-audit" }
   - { label: Book strategy call, href: /book-strategy-call, style: ghost }
 intro:
-  - "These case studies document SEO projects I ran for local service businesses, an e-commerce store and content publishers. Across all my client work I have generated 1.4M+ organic clicks and 68M+ search impressions; these five projects show the method behind the numbers. Every figure comes from a source screenshot (Google Business Profile Performance, Google Search Console, Shopify, Semrush or Ahrefs), not a designed report."
+  - "These case studies document SEO projects I ran for local service businesses, an e-commerce store and content publishers. Across all my client work I have generated 1M+ organic clicks and 55M+ search impressions; these five projects show the method behind the numbers. Every figure comes from a source screenshot (Google Business Profile Performance, Google Search Console, Shopify, Semrush or Ahrefs), not a designed report."
 sections:
   - type: prose
     alt: true
@@ -28,6 +28,7 @@ sections:
           - "**Local service business, Google Business Profile:** [461 calls from a rebuilt profile](/case-studies/gbp-calls-growth), produced by [Google Business Profile optimization](/google-business-profile-optimization)."
           - "**Service-area business, Google Maps coverage:** [geo-grid tracking across nearby service areas](/case-studies/map-pack-service-areas), the method behind my [Local SEO service](/local-seo-service)."
           - "**E-commerce, Shopify:** [Hamper Story's $72,412 monthly sales](/case-studies/hamper-story) from 16 months of organic SEO."
+          - "**Car dealer, Norway:** [Premium Motors went from 380 to 2,090 Google clicks in 3 months](/case-studies/premium-motors-drammen) by owning its brand search first."
           - "**Tech media publisher:** [TechicTalk's 976K organic clicks](/case-studies/techictalk-organic-growth) from topic clusters and authority building."
           - "**Website SEO from near zero:** [3.93K clicks in 6 months](/case-studies/data-driven-organic-growth) through [technical SEO](/technical-seo) and content fixes."
       - heading: "What these projects have in common"

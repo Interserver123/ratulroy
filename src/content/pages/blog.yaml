@@ -22,7 +22,7 @@ sections:
     blocks:
       - heading: "New to Local SEO?"
         body:
-          - "Start with the 8-part series, opening with [Local SEO in Bangladesh: the complete guide](/blog/local-seo-bangladesh-guide). It moves from [what Local SEO is](/blog/what-is-local-seo-bangladesh) to how it works, why it matters, how it compares with Google Ads, what it costs and how long it takes. Read it in order and each part builds on the last."
+          - "Start with the 6-part series, opening with [Local SEO in Bangladesh: the complete guide](/blog/local-seo-bangladesh-guide). It moves from what Local SEO is and why it matters to how it works, how it compares with Google Ads, what it costs and how long it takes. Read it in order and each part builds on the last."
       - heading: "Not showing on Google Maps?"
         body:
           - "If a competitor with a weaker offer keeps appearing above you, the cause is usually in your profile, your citations or your reviews. Begin with [why your business is not showing up on Google Maps](/blog/why-my-business-not-showing-google-maps), then work through the [Google Business Profile optimization checklist](/blog/google-business-profile-optimization-checklist) and the guide to [local citations and NAP consistency](/blog/local-citations-nap-consistency-guide)."
@@ -53,7 +53,7 @@ faqHeading: "Questions About These Local SEO Guides"
 faqs:
   - { q: "Who writes the articles on this blog?", a: "I do. I'm Ratul Roy, an independent Local SEO specialist based in Bangladesh, and every article comes from client work on Google Business Profiles, Google Maps rankings and websites. Nothing is outsourced or auto-generated." }
   - { q: "Are these guides only for businesses in Bangladesh?", a: "Many examples use Dhaka, Chattogram and other Bangladeshi cities, but Google's local ranking factors are the same worldwide. The GBP checklist, citation guide and Maps troubleshooting apply to any local business." }
-  - { q: "Where should I start if I know nothing about Local SEO?", a: "Start with [the complete Local SEO guide](/blog/local-seo-bangladesh-guide), the first part of an 8-part series. It explains what Local SEO is, how Google ranks local businesses, and what to fix first, in plain English." }
+  - { q: "Where should I start if I know nothing about Local SEO?", a: "Start with [the complete Local SEO guide](/blog/local-seo-bangladesh-guide), the first part of a 6-part series. It explains what Local SEO is, how Google ranks local businesses, and what to fix first, in plain English." }
 pricing: none
 related: [guide, local-seo-service, gbp, cases, about, book]
 updated: 2026-10-21
