@@ -376,59 +376,6 @@ export const industries = [
   { title: "Dental Clinics", href: "/industries/dental-seo", text: "Fill the chair with root canal, scaling, braces, implant and emergency dentist searches." },
 ];
 
-export const guides = [
-  {
-    title: "Local SEO in Bangladesh: The Complete Guide for Local Businesses",
-    href: "/blog/local-seo-bangladesh-guide",
-    text: "Everything a business in Bangladesh needs to know about ranking on Google Maps: how Google decides, the problems specific to Bangladeshi addresses and searches, and what to fix first.",
-    minutes: 16,
-  },
-  {
-    title: "What Is Local SEO? A Practical Guide for Bangladesh Businesses",
-    href: "/blog/what-is-local-seo-bangladesh",
-    text: "Local SEO is not advertising and it is not a trick. Here is what it actually is, what it is made of, and which businesses in Bangladesh need it most.",
-    minutes: 11,
-  },
-  {
-    title: "How Local SEO Works: Rank Higher on Google Maps",
-    href: "/blog/local-seo-helps-businesses-rank-google-maps",
-    text: "How Google picks the three businesses in the Map Pack, what actually moves rankings, and the parts that work differently in Bangladesh.",
-    minutes: 12,
-  },
-  {
-    title: "Why Local SEO Is Important for Businesses in Bangladesh",
-    href: "/blog/why-local-seo-important-bangladesh",
-    text: "Your customers are already searching. Here is why showing up for them matters more than most marketing, and the honest cases where Local SEO is not the priority.",
-    minutes: 10,
-  },
-  {
-    title: "Local SEO vs Traditional SEO: What's the Difference?",
-    href: "/blog/local-seo-vs-traditional-seo",
-    text: "They share a name and some techniques, but they rank different things for different searches. Here is how to tell which one your business needs, and in what order.",
-    minutes: 11,
-  },
-  {
-    title: "Local SEO vs Google Ads: Which Is Better for Bangladesh Businesses?",
-    href: "/blog/local-seo-vs-google-ads-bangladesh",
-    text: "Ads buy attention by the click; Local SEO builds a position you keep. Here is how they compare on cost, speed and trust, and when each is the right call.",
-    minutes: 12,
-  },
-  {
-    title: "How Much Does SEO Cost in Bangladesh? Local SEO Pricing",
-    href: "/blog/local-seo-cost-bangladesh",
-    text: "What Local SEO actually costs here, what pushes the number up or down, and how to tell whether a quote buys real work or just activity.",
-    minutes: 11,
-  },
-  {
-    title: "How Long Does Local SEO Take to Work in Bangladesh?",
-    href: "/blog/how-long-local-seo-takes-bangladesh",
-    text: "Some changes show within weeks; competitive areas take months. Here is a realistic month-by-month timeline and the factors that make it faster or slower.",
-    minutes: 10,
-  },
-];
-
-// Only FAQs with an answer are shown on the page and in FAQPage schema.
-// Answers are plain text (no inline markdown): the FAQ component and schema print them as-is.
 export const faqs: { q: string; a: string }[] = [
   {
     q: "What is Local SEO and why do I need it for my business?",
