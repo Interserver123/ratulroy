@@ -5,6 +5,7 @@ export const trustedLogos: [file: string, name: string][] = [
   ["shs-engineering.webp", "SHS Engineering Pte. Ltd."],
   ["buildworks-engineering.webp", "BuildWorks Engineering Pte. Ltd."],
   ["sg-handyman.webp", "SG Handyman"],
+  ["regup.webp", "REGUP"],
   ["dallas-heating-and-ac.png", "Dallas Heating and AC"],
   ["amz-sellers-attorney.png", "AMZ Sellers Attorney"],
   ["lpma-primary-care-medicine.png", "LPMA Primary Care Medicine"],
