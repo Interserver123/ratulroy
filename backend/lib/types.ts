@@ -37,6 +37,15 @@ export interface Env {
   /** Test-only overrides so the integration can run against local mock servers. */
   META_GRAPH_BASE?: string;
   OPENROUTER_BASE?: string;
+  // ---- Password reset email (optional, see docs/BACKEND.md)
+  /** Resend API key. With MAIL_FROM set, "Forgot password?" emails a reset link. */
+  RESEND_API_KEY?: string;
+  /** Sender, e.g. "Ratul Roy <admin@ratulroy.com>" (domain verified in Resend). */
+  MAIL_FROM?: string;
+  /** Public site URL used in reset links (defaults to the request origin). */
+  SITE_URL?: string;
+  /** Test-only override for the mail API. */
+  MAIL_API_BASE?: string;
   /** Static asset binding Cloudflare Pages provides to Functions. */
   ASSETS?: { fetch: (input: Request | string) => Promise<Response> };
 }

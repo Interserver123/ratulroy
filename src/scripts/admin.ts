@@ -43,6 +43,9 @@ const initials = (s: unknown) =>
     .map((w) => w[0])
     .join("") || "?";
 
+// Endpoints that answer 401 for a wrong password or key, not for an expired session.
+const PUBLIC_API = new Set(["/api/admin/login", "/api/admin/setup", "/api/admin/forgot", "/api/admin/reset"]);
+
 class ApiError extends Error {
   constructor(
     public status: number,
@@ -64,7 +67,7 @@ async function api<T = any>(path: string, opts: RequestInit = {}): Promise<T> {
   } catch {
     /* not JSON: e.g. a Cloudflare error page */
   }
-  if (res.status === 401 && path !== "/api/admin/login" && path !== "/api/admin/setup") showLogin();
+  if (res.status === 401 && !PUBLIC_API.has(path)) showLogin();
   if (!res.ok) {
     const page = text.match(/<title>([^<]{1,120})<\/title>/i)?.[1]?.trim();
     throw new ApiError(res.status, data.error ?? `Request failed (${res.status}${page ? `: ${page}` : ""}). Open Messenger > Activity log for details.`);
@@ -83,8 +86,9 @@ const messenger = mountMessenger({ api, toast, esc, when });
 const audits = mountAudits({ api, toast, esc, when, openLead: (id: string) => openLead(id) });
 
 // ---------- auth views ----------
-function showOnly(view: "login" | "setup" | "app") {
-  for (const v of ["login", "setup", "app"]) $(`[data-view=${v}]`).hidden = v !== view;
+type View = "login" | "setup" | "app" | "forgot" | "reset";
+function showOnly(view: View) {
+  for (const v of ["login", "setup", "app", "forgot", "reset"]) $(`[data-view=${v}]`).hidden = v !== view;
 }
 function showLogin() {
   showOnly("login");
@@ -152,6 +156,95 @@ $<HTMLFormElement>("[data-setup]").addEventListener("submit", async (e) => {
     btn.disabled = false;
   }
 });
+// ---------- forgot / reset password ----------
+let resetToken = "";
+const setErr = (sel: string, msg = "") => ($(sel).textContent = msg);
+
+async function showForgot() {
+  showOnly("forgot");
+  const email = $<HTMLInputElement>("[data-login] input[name=email]").value;
+  for (const f of ["[data-forgot]", "[data-reset-key]"]) {
+    $<HTMLFormElement>(f).reset();
+    if (email) $<HTMLInputElement>(`${f} input[name=email]`).value = email;
+  }
+  $("[data-forgot-ok]").hidden = true;
+  setErr("[data-forgot-error]");
+  setErr("[data-reset-key-error]");
+  let opts = { email: false, recovery: false };
+  try {
+    opts = await api("/api/admin/forgot");
+  } catch {
+    /* show whatever is possible */
+  }
+  $("[data-forgot]").hidden = !opts.email;
+  $("[data-reset-key]").hidden = opts.email || !opts.recovery; // key form starts open only when it's the only option
+  $("[data-key-toggle]").hidden = !(opts.email && opts.recovery);
+  $("[data-forgot-none]").hidden = opts.email || opts.recovery;
+  const first = $<HTMLInputElement>(opts.email ? "[data-forgot] input[name=email]" : "[data-reset-key] input[name=email]");
+  if (opts.email || opts.recovery) first.focus();
+}
+function showReset(token: string) {
+  resetToken = token;
+  showOnly("reset");
+  setErr("[data-reset-error]");
+  $<HTMLInputElement>("[data-reset] input[name=password]").focus();
+}
+
+$("[data-forgot-open]").addEventListener("click", showForgot);
+document.querySelectorAll("[data-back-login]").forEach((b) => b.addEventListener("click", () => showLogin()));
+$("[data-key-toggle]").addEventListener("click", () => {
+  $("[data-reset-key]").hidden = false;
+  $("[data-forgot]").hidden = true;
+  $("[data-key-toggle]").hidden = true;
+  $<HTMLInputElement>("[data-reset-key] input[name=key]").focus();
+});
+
+$<HTMLFormElement>("[data-forgot]").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = e.currentTarget as HTMLFormElement;
+  const btn = f.querySelector("button")!;
+  setErr("[data-forgot-error]");
+  btn.disabled = true;
+  try {
+    await api("/api/admin/forgot", { method: "POST", body: JSON.stringify({ email: new FormData(f).get("email") }) });
+    const ok = $("[data-forgot-ok]");
+    ok.textContent = "If that email has an account, a reset link is on its way. Check your inbox (and spam) in a minute.";
+    ok.hidden = false;
+  } catch (x) {
+    setErr("[data-forgot-error]", (x as Error).message);
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+async function submitNewPassword(form: HTMLFormElement, errSel: string, payload: Record<string, unknown>) {
+  const fd = new FormData(form);
+  setErr(errSel);
+  if (fd.get("password") !== fd.get("password2")) return setErr(errSel, "The two passwords don't match.");
+  const btn = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+  btn.disabled = true;
+  try {
+    const r = await api("/api/admin/reset", { method: "POST", body: JSON.stringify({ ...payload, password: fd.get("password") }) });
+    form.reset();
+    resetToken = "";
+    toast("Password updated");
+    await showApp(r.user);
+  } catch (x) {
+    setErr(errSel, (x as Error).message);
+  } finally {
+    btn.disabled = false;
+  }
+}
+$<HTMLFormElement>("[data-reset]").addEventListener("submit", (e) => {
+  e.preventDefault();
+  submitNewPassword(e.currentTarget as HTMLFormElement, "[data-reset-error]", { token: resetToken });
+});
+$<HTMLFormElement>("[data-reset-key]").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const fd = new FormData(e.currentTarget as HTMLFormElement);
+  submitNewPassword(e.currentTarget as HTMLFormElement, "[data-reset-key-error]", { email: fd.get("email"), key: fd.get("key") });
+});
+
 $("[data-logout]").addEventListener("click", async () => {
   await api("/api/admin/logout", { method: "POST" }).catch(() => undefined);
   showLogin();
@@ -676,7 +769,17 @@ $("[data-drawer]").addEventListener("submit", async (e) => {
 });
 
 // ---------- boot ----------
-api("/api/admin/me")
+// A reset link opens /admin#reset=<token>. Take the token and clear it from the address bar.
+function takeResetToken(): boolean {
+  const m = location.hash.match(/^#reset=([0-9a-f]{64})$/);
+  if (!m) return false;
+  history.replaceState(null, "", location.pathname);
+  showReset(m[1]);
+  return true;
+}
+// Also when the link opens in a tab where /admin is already loaded (only the hash changes).
+window.addEventListener("hashchange", takeResetToken);
+if (!takeResetToken()) api("/api/admin/me")
   .then((r) => showApp(r.user))
   .catch(async (x) => {
     if (x instanceof ApiError && x.status === 503) {

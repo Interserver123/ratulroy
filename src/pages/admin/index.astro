@@ -48,6 +48,50 @@ const logo = img("brand/logo-portrait.jpg");
         <label>Password<input name="password" type="password" autocomplete="current-password" required /></label>
         <button class="adm-btn adm-btn--dark adm-btn--block" type="submit">Sign in</button>
         <p class="adm-error" data-login-error role="alert"></p>
+        <button class="adm-link adm-auth__alt" type="button" data-forgot-open>Forgot password?</button>
+      </form>
+    </section>
+
+    <!-- Forgot password: email link, or the Cloudflare setup key when email isn't set up -->
+    <section class="adm-auth" data-view="forgot" hidden>
+      <div class="adm-auth__card">
+        <Image src={logo} alt="" width={96} height={96} class="adm-auth__face" />
+        <p class="adm-kicker"><span class="adm-pin"></span>Account recovery</p>
+        <h1>Reset password</h1>
+        <form class="adm-auth__stack" data-forgot hidden>
+          <p class="adm-muted">Enter your login email. If it matches your account, you'll get a link to set a new password. It expires in 30 minutes.</p>
+          <label>Email<input name="email" type="email" autocomplete="username" required /></label>
+          <button class="adm-btn adm-btn--dark adm-btn--block" type="submit">Email me a reset link</button>
+          <p class="adm-error" data-forgot-error role="alert"></p>
+          <p class="adm-ok" data-forgot-ok role="status" hidden></p>
+        </form>
+        <button class="adm-link adm-auth__alt" type="button" data-key-toggle hidden>No access to that inbox? Use your setup key</button>
+        <form class="adm-auth__stack" data-reset-key hidden>
+          <p class="adm-muted" data-reset-key-note>Use the SETUP_KEY secret saved in Cloudflare (Pages project → Settings → Variables and secrets). If you no longer have it, set a new value there and redeploy.</p>
+          <label>Email<input name="email" type="email" autocomplete="username" required /></label>
+          <label>Setup key<input name="key" type="password" autocomplete="off" required /></label>
+          <label>New password (12+ characters)<input name="password" type="password" autocomplete="new-password" minlength="12" required /></label>
+          <label>Repeat new password<input name="password2" type="password" autocomplete="new-password" minlength="12" required /></label>
+          <button class="adm-btn adm-btn--dark adm-btn--block" type="submit">Set new password</button>
+          <p class="adm-error" data-reset-key-error role="alert"></p>
+        </form>
+        <p class="adm-muted" data-forgot-none hidden>Password reset isn't set up yet. Add RESEND_API_KEY and MAIL_FROM (email link) or SETUP_KEY in Cloudflare, redeploy, then try again.</p>
+        <button class="adm-link adm-auth__alt" type="button" data-back-login>← Back to sign in</button>
+      </div>
+    </section>
+
+    <!-- New password, opened from the emailed link (/admin#reset=...) -->
+    <section class="adm-auth" data-view="reset" hidden>
+      <form class="adm-auth__card" data-reset>
+        <Image src={logo} alt="" width={96} height={96} class="adm-auth__face" />
+        <p class="adm-kicker"><span class="adm-pin"></span>Account recovery</p>
+        <h1>Choose a new password</h1>
+        <p class="adm-muted">You'll be signed out on every other device.</p>
+        <label>New password (12+ characters)<input name="password" type="password" autocomplete="new-password" minlength="12" required /></label>
+        <label>Repeat new password<input name="password2" type="password" autocomplete="new-password" minlength="12" required /></label>
+        <button class="adm-btn adm-btn--dark adm-btn--block" type="submit">Save and sign in</button>
+        <p class="adm-error" data-reset-error role="alert"></p>
+        <button class="adm-link adm-auth__alt" type="button" data-back-login>← Back to sign in</button>
       </form>
     </section>
 
@@ -444,6 +488,11 @@ const logo = img("brand/logo-portrait.jpg");
   .adm-auth__card { width: min(100%, 400px); display: grid; gap: 12px; padding: 32px; border-radius: 24px; background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow-lg); }
   .adm-auth__card h1 { font-size: 2rem; }
   .adm-auth__card label { display: grid; gap: 6px; font-weight: 600; font-size: 0.85rem; }
+  .adm-auth__stack { display: grid; gap: 12px; }
+  .adm-auth__stack[hidden] { display: none; }
+  .adm-auth__alt { justify-self: center; padding: 4px; }
+  .adm-auth__alt[hidden] { display: none; }
+  .adm-ok { margin: 0; color: #0b7a4b; font-size: 0.9rem; }
   .adm-auth__face { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--accent); margin-bottom: 4px; }
 
   /* top bar */
