@@ -244,6 +244,18 @@ const audit = "/#free-audit";
           </div>
         )}
 
+        {s.type === "prose" && s.blocks && (
+          <div class="essay">
+            {s.blocks.map((bl) => (
+              <div class="essay__block" data-reveal>
+                <h3>{bl.heading}</h3>
+                {bl.body?.map((p) => <p set:html={md(p)} />)}
+                {bl.bullets && <ul>{bl.bullets.map((x) => <li set:html={md(x)} />)}</ul>}
+              </div>
+            ))}
+          </div>
+        )}
+
         {s.type === "list" && s.bullets && (
           <ul class="takeaways" data-reveal>
             {s.bullets.map((b) => <li set:html={md(b)} />)}
@@ -1136,5 +1148,24 @@ const audit = "/#free-audit";
     color: #fff;
     font-size: 1.4rem;
     cursor: pointer;
+  }
+  .essay {
+    display: grid;
+    gap: 22px;
+    max-width: 68ch;
+  }
+  .essay__block {
+    padding-left: 18px;
+    border-left: 2px solid var(--line);
+  }
+  .essay__block h3 {
+    font-size: 1.08rem;
+    margin-bottom: 8px;
+  }
+  .essay__block p {
+    margin: 0 0 10px;
+  }
+  .essay__block p:last-child {
+    margin-bottom: 0;
   }
 </style>
