@@ -22,3 +22,7 @@
 /industries/healthcare-seo /industries/dental-seo 301
 /industries/contractor-seo /industries 301
 /industries/construction-seo /industries 301
+
+# Job opening closed
+/careers/local-seo-specialist /contact 301
+/careers/local-seo-specialist/ /contact 301

@@ -101,7 +101,6 @@ export const footerColumns: { title: string; links: Link[] }[] = [
       { label: "Industries", href: "/industries" },
       { label: "Book Strategy Call", href: "/book-strategy-call" },
       { label: "Contact", href: "/contact" },
-      { label: "Careers", href: "/careers/local-seo-specialist" },
     ],
   },
   {

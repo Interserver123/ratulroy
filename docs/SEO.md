@@ -71,7 +71,6 @@ All routes: rendering = SSG (prerendered). Generated from the production build.
 | `/blog/why-my-business-not-showing-google-maps` | SSG | index | https://ratulroy.com/blog/why-my-business-not-showing-google-maps | content/blog |
 | `/blog/youngest-seo-expert-bangladesh-story` | SSG | index | https://ratulroy.com/blog/youngest-seo-expert-bangladesh-story | content/blog |
 | `/book-strategy-call` | SSG | index | https://ratulroy.com/book-strategy-call | content/pages |
-| `/careers/local-seo-specialist` | SSG | index | https://ratulroy.com/careers/local-seo-specialist | content/pages |
 | `/case-studies` | SSG | index | https://ratulroy.com/case-studies | content/pages |
 | `/case-studies/data-driven-organic-growth` | SSG | index | https://ratulroy.com/case-studies/data-driven-organic-growth | content/cases |
 | `/case-studies/gbp-calls-growth` | SSG | index | https://ratulroy.com/case-studies/gbp-calls-growth | content/cases |
