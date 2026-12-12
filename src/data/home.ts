@@ -329,6 +329,18 @@ export const caseStudies = [
     href: "/case-studies/hawk-towing-beaumont",
     image: "cases/hawk/wrecker-service-beaumont-serp.jpg",
     text: "One page per service took a Beaumont towing company from 34 to 204 Google clicks in three months and to #1 for 7 towing and junk car searches.",
+    proof: {
+      compare: { label: "Google clicks", before: 34, after: 204, beforeLabel: "Previous 3 months", afterLabel: "Last 3 months" },
+      ranks: [
+        "towing service",
+        "beaumont towing service",
+        "wrecker service beaumont tx",
+        "cash for junk cars beaumont",
+        "junk cars for cash beaumont tx",
+        "sell your junk car for cash",
+        "motorcycle towing service",
+      ],
+    },
   },
   {
     category: "Google Maps Ranking",

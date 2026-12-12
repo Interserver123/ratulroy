@@ -72,6 +72,25 @@ const featuredHref = "/case-studies/gbp-calls-growth";
               <h3><a href={c.href}>{c.title}</a></h3>
               <p class="sr-only">{c.value} {c.label}</p>
               <p class="case__text">{c.text}</p>
+              {c.proof && (
+                <div class="proof">
+                  <div class="proof__bars" style={`--b:${(c.proof.compare.before / c.proof.compare.after) * 100}%`}>
+                    <p class="proof__label">{c.proof.compare.label} <span class="proof__mult">×{Math.round(c.proof.compare.after / c.proof.compare.before)}</span></p>
+                    <div class="bar bar--before"><span class="bar__fill"></span><b class="num">{c.proof.compare.before}</b><small>{c.proof.compare.beforeLabel}</small></div>
+                    <div class="bar bar--after"><span class="bar__fill"></span><b class="num">{c.proof.compare.after}</b><small>{c.proof.compare.afterLabel}</small></div>
+                  </div>
+                  <div class="proof__ranks">
+                    <p class="proof__label">Ranking #1 on Google for {c.proof.ranks.length} searches</p>
+                    <div class="marquee">
+                      <ul class="marquee__track">
+                        {[...c.proof.ranks, ...c.proof.ranks].map((k, j) => (
+                          <li aria-hidden={j >= c.proof.ranks.length ? "true" : undefined}><span class="rk">#1</span>{k}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              )}
               <span class="case__go" aria-hidden="true">→</span>
             </div>
           </li>
@@ -218,6 +237,32 @@ const featuredHref = "/case-studies/gbp-calls-growth";
   }
   .case:hover .case__go { background: var(--accent); border-color: var(--accent); color: #fff; transform: rotate(-45deg); }
 
+  /* Proof panel (fills the wide card's body) */
+  .case__body { min-width: 0; }
+  .proof { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: auto; padding-top: 22px; min-width: 0; }
+  .proof > * { min-width: 0; }
+  .proof__label { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 10px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--dim); }
+  .proof__mult { padding: 3px 9px; border-radius: 999px; background: var(--accent); color: #fff; font-family: var(--font-display); font-size: 0.8rem; letter-spacing: 0; }
+  .proof__bars { padding: 16px; border-radius: 18px; background: linear-gradient(180deg, #f7faf9, #eef4f1); border: 1px solid var(--line); }
+  .bar { position: relative; display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 12px; border-radius: 11px; overflow: hidden; }
+  .bar + .bar { margin-top: 8px; }
+  .bar__fill { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: inherit; transition: width 1.4s var(--ease) 0.3s; }
+  .bar--before .bar__fill { background: #dbe3e0; }
+  .bar--after .bar__fill { background: linear-gradient(90deg, var(--accent), var(--accent-2)); box-shadow: 0 10px 24px -12px var(--accent); transition-delay: 0.6s; }
+  .bar b, .bar small { position: relative; }
+  .bar b { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; letter-spacing: -0.03em; color: var(--ink); }
+  .bar--after b { color: #fff; }
+  .bar small { font-size: 0.76rem; color: var(--muted); }
+  .bar--after small { color: rgb(255 255 255 / 85%); }
+  :global(.js) .case.is-in .bar--before .bar__fill, :global(html:not(.js)) .bar--before .bar__fill { width: max(var(--b), 22%); }
+  :global(.js) .case.is-in .bar--after .bar__fill, :global(html:not(.js)) .bar--after .bar__fill { width: 100%; }
+  .marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .marquee__track { list-style: none; margin: 0; padding: 2px 0; display: flex; gap: 8px; width: max-content; animation: marquee 28s linear infinite; }
+  .case:hover .marquee__track { animation-play-state: paused; }
+  .marquee__track li { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px 7px 7px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); font-size: 0.82rem; color: var(--ink); white-space: nowrap; }
+  .rk { display: grid; place-items: center; min-width: 26px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--good, #087a4c); color: #fff; font-size: 0.7rem; font-weight: 700; }
+  @keyframes marquee { to { transform: translateX(calc(-50% - 4px)); } }
+
   /* CTA */
   .cta {
     position: relative; overflow: hidden; margin-top: 18px; display: grid; gap: 20px; align-items: center;
@@ -235,5 +280,5 @@ const featuredHref = "/case-studies/gbp-calls-growth";
     .kpis { grid-template-columns: 1fr 1fr 1fr; }
     .chip--pin { display: none; }
   }
-  @media (prefers-reduced-motion: reduce) { .chip { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .chip, .marquee__track { animation: none; } .marquee__track { flex-wrap: wrap; width: auto; } .marquee__track li[aria-hidden] { display: none; } .bar__fill { transition: none; } }
 </style>
