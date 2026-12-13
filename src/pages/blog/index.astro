@@ -61,6 +61,7 @@ const fmt = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: 
             [...rest, ...series].map((p, i) => (
               <li data-cat={p.data.category} data-reveal style={`--d:${i % 3}`}>
                 <a class="bcard card" href={`/blog/${p.id}`} data-spot>
+                  <img class="bcard__img" src={`/og/blog/${p.id}.jpg`} alt="" width="1200" height="630" loading={i < 3 ? "eager" : "lazy"} decoding="async" />
                   <span class="bcard__top">
                     <span class="bcard__cat">{p.data.category}</span>
                     {p.data.series && <span class="bcard__s">Part {p.data.series}</span>}
@@ -210,6 +211,20 @@ const fmt = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: 
   .bcard:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow-lg);
+  }
+  .bcard__img {
+    display: block;
+    width: calc(100% + 48px);
+    max-width: none;
+    height: auto;
+    aspect-ratio: 1200 / 630;
+    object-fit: cover;
+    margin: -24px -24px 6px;
+    border-radius: inherit;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom: 1px solid var(--line-2);
+    background: var(--line-2);
   }
   .bcard__top {
     display: flex;

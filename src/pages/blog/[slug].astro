@@ -232,6 +232,7 @@ if (d.faqs.length) {
           related.map((p, i) => (
             <li data-reveal style={`--d:${i}`}>
               <a class="more__card card" href={`/blog/${p.id}`} data-spot>
+                <img class="more__img" src={`/og/blog/${p.id}.jpg`} alt="" width="1200" height="630" loading="lazy" decoding="async" />
                 <span class="more__cat">{p.data.category}</span>
                 <h3>{p.data.h1}</h3>
                 <p>{p.data.excerpt}</p>
@@ -736,6 +737,20 @@ if (d.faqs.length) {
     transition:
       transform 0.35s var(--ease),
       box-shadow 0.35s var(--ease);
+  }
+  .more__img {
+    display: block;
+    width: calc(100% + 48px);
+    max-width: none;
+    height: auto;
+    aspect-ratio: 1200 / 630;
+    object-fit: cover;
+    margin: -24px -24px 6px;
+    border-radius: inherit;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom: 1px solid var(--line-2);
+    background: var(--line-2);
   }
   .more__card:hover {
     transform: translateY(-4px);
