@@ -20,7 +20,7 @@ faqs:
 
 Most SEO advice starts with "publish more content" or "build more backlinks." Sometimes that is the right call. But on a recent project, the biggest jump in organic traffic came from something far less exciting: two to three essential legal and operational pages that the website simply did not have.
 
-No content campaign. No link-building sprint. Just fixing what was actually holding the site back.
+No content campaign. No link-building sprint. Just fixing what was actually holding the site back. The screenshots below are from the real project, with the client's name and contact details hidden.
 
 ## The Result (Google Search Console, Last 28 Days vs Previous 28 Days)
 
