@@ -31,6 +31,10 @@ No content campaign. No link-building sprint. Just fixing what was actually hold
 | Average CTR | 1% | 0.8% | -0.2 pts |
 | Average position | 25.2 | 37.5 | Explained below |
 
+![Google Search Console performance report comparing the last 28 days with the previous 28 days: 100 clicks vs 41, 12.8K impressions vs 3.99K](../../assets/img/blog/gsc-performance-28-days.jpg)
+
+*Google Search Console, last 28 days vs previous 28 days. Client details hidden.*
+
 Clicks more than doubled and impressions more than tripled. The average position number looks worse, and that is worth understanding before you judge any SEO campaign. More on that in step 5.
 
 ## Why This Works: Trust Comes Before Content
@@ -59,6 +63,16 @@ Generic template pages look identical to thousands of other sites and send a wea
 - Explain exactly what happens when someone submits a form or calls
 - Describe your real service process, timelines and policies
 - Keep your name, address and phone number (NAP) exactly the same as your Google Business Profile and citations
+
+Here is what that looks like in practice. The client is an event rental company, so the pages that mattered were operational: a safety standards page explaining who sets up the equipment and what happens in bad weather, and a cancellation and refund policy written around how their bookings actually work.
+
+![Example trust page: a safety standards page explaining setup, operators, certification, insurance and weather rules. Brand details hidden.](../../assets/img/blog/trust-page-safety-standards.jpg)
+
+*A safety standards page written for the client's real service. Brand, logo and contact details hidden.*
+
+![Example trust page: a cancellation and refund policy with a plain-language summary of deposits, weather changes and refund timelines. Brand details hidden.](../../assets/img/blog/trust-page-refund-policy.jpg)
+
+*A cancellation and refund policy with a plain-language summary at the top. Brand, company name and contact details hidden.*
 
 NAP consistency matters more than most owners think. If you want the full process, read the [local citations and NAP consistency guide](/blog/local-citations-nap-consistency-guide).
 
