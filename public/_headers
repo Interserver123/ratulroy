@@ -43,3 +43,5 @@ https://:branch.:project.pages.dev/*
   Cache-Control: no-cache
   ! Permissions-Policy
   Permissions-Policy: camera=(), microphone=(self), geolocation=(), payment=(), usb=()
+/mk/*
+  X-Robots-Tag: noindex, nofollow, noarchive
