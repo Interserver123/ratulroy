@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><title>মনের কথা, উত্তর</title>
+<meta name="robots" content="noindex, nofollow, noarchive"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon-32.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@600;700&display=swap">
+<link rel="stylesheet" href="/mk/sheet.css">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#f1dcd9;color:#34202a;font:17px/1.6 "Hind Siliguri",system-ui,sans-serif}
+#top{max-width:860px;margin:auto;padding:20px 16px}h1{font:700 28px/1.4 "Noto Serif Bengali",serif;color:#7a2e46;margin:0 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}button,select,a.b{font:500 16px/1.35 "Hind Siliguri",sans-serif;color:#7a2e46;background:#fffafa;border:1.5px solid #d9b3bb;border-radius:14px;min-height:46px;padding:10px 16px;cursor:pointer;text-decoration:none;max-width:100%}
+.go{background:#7a2e46;color:#fff}:focus-visible{outline:3px solid #a4506a;outline-offset:2px}#msg{margin:12px 0 0;font-weight:500}
+@media screen{body>#sheet{display:block;max-width:860px;margin:0 auto 40px;border-radius:14px;overflow:hidden}#sheet:empty{display:none!important}}
+</style></head><body>
+<div id="top"><h1>মনের কথা, উত্তর</h1><div class="row" id="bar" hidden><select id="pick" aria-label="কোন উত্তর"></select><button class="go" id="pdf">PDF সেভ করি</button><button id="copy">লেখা কপি করি</button><button id="del">মুছি</button></div>
+<div class="row" id="sure" hidden style="margin-top:12px"><span>ডেটাবেস থেকে স্থায়ীভাবে মুছে যাবে। নিশ্চিত?</span><button class="go" id="yes">হ্যাঁ, মুছি</button><button id="no">না, থাক</button></div>
+<p id="msg" role="status">উত্তর আনছি…</p><a class="b" id="in" href="/admin" hidden style="display:inline-block;margin-top:12px">সাইন ইন করি</a></div>
+<div id="sheet"></div>
+<script src="/mk/shared.js"></script>
+<script>{
+const {sheet,toPdf,bn}=window.MK,$=i=>document.getElementById(i),say=t=>$('msg').textContent=t;let L=[];
+const cur=()=>L[$('pick').selectedIndex],when=d=>new Date(d).toLocaleString('bn-BD',{dateStyle:'medium',timeStyle:'short'});
+const draw=()=>{const e=cur();$('sure').hidden=true;if(e)sheet($('sheet'),{name:e.name,at:e.updated_at,answers:e.answers});else $('sheet').replaceChildren()};
+const load=async()=>{try{const r=await fetch('/api/admin/reflections');if(r.status===401){$('in').hidden=false;return say('আগে সাইন ইন করো, তারপর এই পেজে ফিরে এসো।')}if(r.status===403)return say('শুধু মালিকের অ্যাকাউন্ট থেকে দেখা যায়।');if(!r.ok)throw 0;
+ L=(await r.json()).entries;$('pick').replaceChildren(...L.map(e=>{const o=document.createElement('option');o.textContent=`${e.name||'নাম নেই'}, ${when(e.updated_at)}, ${bn(e.answers.length)}টি`;return o}));$('bar').hidden=!L.length;say(L.length?'':'এখনো কিছু জমা পড়েনি।');draw()}catch{say('উত্তর আনা যায়নি। পেজটি আবার খোলো।')}};
+$('pick').onchange=draw;$('pdf').onclick=()=>toPdf(cur().name);
+$('copy').onclick=async()=>{const e=cur(),t='নিজের মনের কথা'+(e.name?'\nনাম: '+e.name:'')+'\n\n'+e.answers.map(x=>`${bn(x.n)}. ${x.q}\nউত্তর: ${[x.c.join(', '),x.a].filter(Boolean).join('। ')}`).join('\n\n');try{await navigator.clipboard.writeText(t);say('কপি হয়েছে।')}catch{say('কপি করা যায়নি।')}};
+$('del').onclick=()=>$('sure').hidden=false;$('no').onclick=()=>$('sure').hidden=true;
+$('yes').onclick=async()=>{try{const r=await fetch('/api/admin/reflections',{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:cur().id})});if(!r.ok)throw 0;await load()}catch{say('মোছা যায়নি। আবার চেষ্টা করো।')}};
+load();
+}</script></body></html>

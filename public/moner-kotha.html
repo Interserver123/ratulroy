@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><title>নিজের মনের কথা</title>
+<meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="same-origin"><link rel="icon" href="/favicon-32.png" type="image/png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6e3e0,#2a1119);--card:light-dark(#fffafa,#3a1a25);--ink:light-dark(#34202a,#f7e6e8);--soft:light-dark(#6f4d5a,#d3aab6);--wine:light-dark(#7a2e46,#f0a9bb);--on:light-dark(#fff,#33101c);--rose:light-dark(#d98da0,#a34863);--line:light-dark(#d9b3bb,#6d3a4a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Hind Siliguri",system-ui,sans-serif;overflow-x:clip}
+main{max-width:700px;margin:auto;padding:20px 18px 40px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+h1,h2{font-family:"Noto Serif Bengali",serif;color:var(--wine);margin:0;text-wrap:balance;outline:0}h1{font-size:clamp(34px,9vw,50px);line-height:1.25}h2{font-size:clamp(22px,5.6vw,29px);line-height:1.5}
+p{margin:0 0 12px}button{font:500 16px/1.35 "Hind Siliguri",sans-serif;color:var(--wine);background:none;border:1.5px solid var(--line);border-radius:14px;min-height:46px;padding:9px 16px;cursor:pointer}
+button.go{background:var(--wine);color:var(--on);border-color:var(--wine);font-weight:600}button.txt{border-color:transparent;padding-inline:6px;text-decoration:underline;text-underline-offset:4px}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+textarea,input[type=text]{font:400 17px/1.65 "Hind Siliguri",sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;width:100%;display:block}textarea{min-height:170px;resize:vertical}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--wine);flex:none;margin:2px 0 0}
+label.ck{display:flex;gap:12px;padding:10px 0;cursor:pointer;min-height:44px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{justify-content:space-between}.small{font-size:15px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><link rel="stylesheet" href="/mk/sheet.css"></head><body><main>
+
+<section id="intro">
+<style>#intro svg{display:block;width:100%;max-height:230px;margin:6px 0 14px}#intro ul{padding-left:22px;margin:18px 0 22px}#intro li{margin-bottom:8px}#intro li::marker{color:var(--rose)}</style>
+<svg viewBox="0 0 400 170" role="img" aria-label="কাছাকাছি আসা দুটি বৃত্ত"><circle cx="155" cy="85" r="76" fill="var(--rose)" opacity=".75"/><circle cx="245" cy="85" r="76" fill="var(--wine)" opacity=".75"/></svg>
+<h1 tabindex="-1">নিজের মনের কথা</h1>
+<p class="small" style="font-size:18px;margin-top:6px">সম্পর্ক আর অনুভূতি নিয়ে <span id="tot"></span>টি প্রশ্ন। ঠিক বা ভুল উত্তর নেই।</p>
+<ul><li>একবারে শেষ করতে হবে না। এই ব্রাউজারে লেখা জমা থাকে, পরে ফিরে এসে বাকিটা লিখতে পারবে।</li>
+<li>যেকোনো প্রশ্ন বাদ দিতে পারো। কারণ জানাতে হবে না।</li>
+<li>“শুধু নিজের জন্য” চাপলে সেই উত্তর পাঠানো হবে না।</li>
+<li>যা পাঠাবে, তা তোমার পার্টনার পড়বে এবং Claude (AI) দিয়ে বিশ্লেষণ হবে। পাঠানোর আগে সব দেখে নিতে পারবে।</li>
+<li>এটি মানসিক রোগের পরীক্ষা নয়।</li></ul>
+<div class="row"><button class="go" id="start">শুরু করি</button><button id="inlist">সব প্রশ্ন দেখি</button></div>
+<p class="small" style="margin-top:18px">ফোনটা অন্য কেউ ব্যবহার করলে সে এখানে তোমার লেখা দেখতে পারে। শেষে “সব লেখা মুছি” চাপতে পারো।</p>
+</section>
+
+<section id="ask" hidden>
+<style>#ask{flex:1;display:flex;flex-direction:column;gap:16px}#ask svg{width:84px;height:44px;flex:none}#ask svg circle{transition:cx .5s}#bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden}#bar i{display:block;height:100%;background:var(--wine)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border-radius:99px;background:var(--card);color:var(--ink)}.chips button[aria-pressed=true]{background:var(--wine);color:var(--on);border-color:var(--wine)}
+#mic{display:flex;gap:9px;align-items:center}#mic svg{width:20px;height:20px}#mic.on{background:var(--wine);color:var(--on)}#nav{position:sticky;bottom:0;background:var(--bg);padding:12px 0;margin-top:auto;display:grid;grid-template-columns:auto 1fr;gap:10px}summary{cursor:pointer;min-height:44px;padding:9px 0}</style>
+<div class="row sp" style="flex-wrap:nowrap"><div><b id="pt"></b><div class="small" id="cnt"></div></div><svg viewBox="0 0 84 44" aria-hidden="true"><circle id="c1" cx="20" cy="22" r="19" fill="var(--rose)" opacity=".8"/><circle id="c2" cx="64" cy="22" r="19" fill="var(--wine)" opacity=".8"/></svg></div>
+<div id="bar"><i></i></div>
+<h2 id="q" tabindex="-1"></h2>
+<div class="chips" id="ch"></div>
+<textarea id="a" maxlength="5000" aria-labelledby="q" placeholder="যা মনে আসে লেখো…"></textarea>
+<div class="row"><button id="mic" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><span id="mict">বলে লিখি</span></button><button id="lang" aria-label="ভয়েসের ভাষা বদলাও">বাংলা</button><button id="undo" class="txt" hidden>আগের লেখা ফেরাও</button></div>
+<div id="ms" class="small" role="status"></div>
+<details class="small"><summary>মাইক কাজ না করলে</summary>লেখার ঘরে চাপ দাও। কিবোর্ড উঠলে সেটির মাইক বাটন চেপে বলো। Gboard-এ আগে বাংলা ভাষা যোগ করা থাকতে হবে।</details>
+<label class="ck"><input type="checkbox" id="pv"><span>শুধু নিজের জন্য, পাঠাব না</span></label>
+<div class="row sp"><button class="txt" id="tolist">সব প্রশ্ন</button><span class="small" id="sv" role="status"></span></div>
+<div id="nav"><button id="prev">আগেরটা</button><button class="go" id="next">পরেরটা</button></div>
+</section>
+
+<section id="list" hidden>
+<style>#li h3{font-size:18px;margin:26px 0 8px;color:var(--wine)}#li button{display:grid;grid-template-columns:34px 1fr auto;gap:8px;width:100%;text-align:start;color:var(--ink);border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 2px;font-weight:400}#li small{font-size:14px;color:var(--soft);white-space:nowrap}</style>
+<h2 tabindex="-1">সব প্রশ্ন</h2><div id="li"></div>
+<div class="row" style="margin-top:24px"><button class="go" id="torev">দেখে নিয়ে পাঠাই</button></div>
+</section>
+
+<section id="rev" hidden>
+<style>#rl div{border-top:1px solid var(--line);padding:14px 0}#rl b{display:block;font-weight:600}#rl p{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 6px}#rl button{min-height:44px}#msg{font-weight:500;margin:14px 0}#out{margin-top:12px}</style>
+<h2 tabindex="-1">পাঠানোর আগে দেখে নাও</h2><p id="rn" style="margin-top:10px"></p>
+<label for="nm">নাম (না দিলেও চলবে)</label><input type="text" id="nm" autocomplete="off" style="margin:6px 0 20px">
+<div id="rl"></div>
+<label class="ck" style="margin-top:10px"><input type="checkbox" id="ok"><span>আমি নিজের ইচ্ছায় পাঠাচ্ছি। জানি, আমার পার্টনার এগুলো পড়বে এবং Claude (AI) দিয়ে বিশ্লেষণ করবে।</span></label>
+<div class="row"><button class="go" id="send">জমা দিই</button><button id="copy">উত্তর কপি করি</button><button id="pdf">PDF সেভ করি</button><button class="txt" id="pull" hidden>জমা দেওয়া উত্তর ফিরিয়ে নিই</button><button class="txt" id="back">প্রশ্নে ফিরি</button></div>
+<div id="msg" role="status"></div><textarea id="out" readonly hidden aria-label="সব উত্তর"></textarea>
+<div style="margin-top:34px"><button class="txt" id="wipe">সব লেখা মুছি</button><div id="wc" hidden><p>এই ব্রাউজারের সব লেখা মুছে যাবে, আর ফেরানো যাবে না। আগে জমা দেওয়া উত্তর এতে মুছবে না; সেটা মুছতে চাইলে আগে “জমা দেওয়া উত্তর ফিরিয়ে নিই” চাপো।</p><div class="row"><button class="go" id="wy">হ্যাঁ, মুছি</button><button id="wn">না, থাক</button></div></div></div>
+</section>
+</main><div id="sheet"></div>
+<script src="/mk/shared.js"></script>
+<script>{
+const {P,sheet,toPdf}=window.MK;
+const Q=P.flatMap(([p,l],k)=>l.map(([q,c,v,m])=>({p,k,q,c:c||[],v:!!v,m:!!m}))),N=Q.length;
+const $=i=>document.getElementById(i),bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]),K='nijer-moner-kotha-1';
+const mk=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const api=async(method,data)=>{const r=await fetch('/api/reflections',{method,headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error(r.status)};
+const newId=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
+let S={i:0,view:'intro',a:{},nm:'',id:'',sent:false},timer;
+const A=i=>S.a[i]||(S.a[i]={t:'',c:[],p:Q[i].v}),has=i=>{const x=S.a[i];return !!x&&(!!x.t.trim()||x.c.length>0)},pub=i=>has(i)&&!S.a[i].p;
+const save=()=>{let ok=true;try{localStorage.setItem(K,JSON.stringify(S))}catch{ok=false}$('sv').textContent=ok?'সেভ হয়েছে':'এই ব্রাউজারে সেভ হচ্ছে না, শেষে কপি করে রাখো';clearTimeout(timer);if(ok)timer=setTimeout(()=>$('sv').textContent='',1800)};
+
+/* voice */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,on=false,base='',old=null,lang='bn-BD';
+const say=t=>$('ms').textContent=t;
+const face=()=>{$('mic').classList.toggle('on',on);$('mic').setAttribute('aria-pressed',on);$('mict').textContent=on?'শুনছি… থামাতে চাপো':'বলে লিখি'};
+const stop=()=>{if(!on)return;on=false;const r=rec;rec=null;if(r){r.onresult=r.onend=r.onerror=null;try{r.stop()}catch{}}save();face()};
+const listen=()=>{const r=rec=new SR();r.lang=lang;r.interimResults=true;r.continuous=false;base=$('a').value;
+ r.onresult=e=>{let t='';for(const x of e.results)t+=x[0].transcript;t=t.trim();$('a').value=(t?base+(base&&!/\s$/.test(base)?' ':'')+t:base).slice(0,5000);A(S.i).t=$('a').value;$('a').scrollTop=1e6};
+ r.onerror=e=>{if(e.error==='no-speech')return;const m={'not-allowed':'এখানে মাইক চলছে না। কিবোর্ডের মাইক বাটন চেপে বলো, অথবা Chrome-এ খোলো।','service-not-allowed':'এখানে মাইক চলছে না। কিবোর্ডের মাইক বাটন চেপে বলো, অথবা Chrome-এ খোলো।','audio-capture':'মাইক পাওয়া যায়নি।','network':'ভয়েসের জন্য ইন্টারনেট লাগবে।','language-not-supported':'এই ব্রাউজারে ভাষাটি চলে না। কিবোর্ডের মাইক ব্যবহার করো।'}[e.error];say(m||'ভয়েস থেমে গেছে। আবার চাপো।');stop()};
+ r.onend=()=>{if(!on)return;save();setTimeout(()=>{if(on)try{listen()}catch{stop()}},150)};
+ r.start()};
+$('mic').onclick=()=>{if(on)return stop();if(!SR)return say('এই ব্রাউজারে মাইক বাটন চলে না। কিবোর্ডের মাইক বাটন চেপে বলো।');old=$('a').value;$('undo').hidden=false;say('');on=true;face();try{listen()}catch{stop();say('মাইক চালু হয়নি। আবার চাপো।')}};
+$('lang').onclick=()=>{stop();lang=lang==='bn-BD'?'en-US':'bn-BD';$('lang').textContent=lang==='bn-BD'?'বাংলা':'English'};
+$('undo').onclick=()=>{stop();const n=$('a').value;$('a').value=A(S.i).t=old??'';old=n;save()};
+
+/* views */
+const show=(v,f=true)=>{stop();S.view=v;for(const s of['intro','ask','list','rev'])$(s).hidden=s!==v;({intro(){$('start').textContent=Object.keys(S.a).some(has)?'যেখানে থেমেছিলাম':'শুরু করি'},ask,list,rev})[v]();save();$('sv').textContent='';scrollTo(0,0);if(f)$(v).querySelector('h1,h2').focus({preventScroll:true})};
+const meter=()=>{const d=Q.filter((_,i)=>has(i)).length;$('bar').firstChild.style.width=(S.i+1)/N*100+'%';$('cnt').textContent=`${bn(S.i+1)} / ${bn(N)}, উত্তর দিয়েছ ${bn(d)}টি`;$('c1').setAttribute('cx',20+12*d/N);$('c2').setAttribute('cx',64-12*d/N)};
+const ask=()=>{const q=Q[S.i],x=A(S.i);$('pt').textContent=q.p;$('q').textContent=q.q;$('a').value=x.t;$('pv').checked=x.p;old=null;$('undo').hidden=true;say('');
+ $('ch').replaceChildren(...q.c.map(c=>{const b=mk('button',c);b.setAttribute('aria-pressed',x.c.includes(c));b.onclick=()=>{x.c=x.c.includes(c)?x.c.filter(y=>y!==c):q.m?[...x.c,c]:[c];[...$('ch').children].forEach(e=>e.setAttribute('aria-pressed',x.c.includes(e.textContent)));meter();save()};return b}));$('ch').hidden=!q.c.length;
+ $('a').placeholder=q.c.length?'চাইলে খুলে লেখো…':'যা মনে আসে লেখো…';$('prev').disabled=!S.i;$('next').textContent=S.i===N-1?'সব দেখে নিই':'পরেরটা';meter()};
+const go=i=>{S.i=i;show('ask')};
+const list=()=>{const f=document.createDocumentFragment();let k=-1;Q.forEach((q,i)=>{if(q.k!==k){k=q.k;f.append(mk('h3',q.p))}const b=mk('button');b.append(mk('span',bn(i+1)),mk('span',q.q),mk('small',has(i)?(S.a[i].p?'নিজের জন্য':'লেখা হয়েছে'):''));b.onclick=()=>go(i);f.append(b)});$('li').replaceChildren(f)};
+const rev=()=>{const l=Q.map((_,i)=>i).filter(pub);$('rn').textContent=l.length?`নিচের ${bn(l.length)}টি উত্তর পাঠানো হবে। বাকি কিছুই যাবে না।`:'পাঠানোর মতো কোনো উত্তর এখনো নেই।';$('nm').value=S.nm;$('ok').checked=false;$('msg').textContent='';$('out').hidden=true;$('wc').hidden=true;$('pull').hidden=!S.sent;btn();
+ $('rl').replaceChildren(...l.map(i=>{const d=mk('div'),x=S.a[i],e=mk('button','বদলাই'),h=mk('button','পাঠাব না','txt'),r=mk('div',null,'row');r.style.cssText='border:0;padding:0';e.onclick=()=>go(i);h.onclick=()=>{x.p=true;save();const y=scrollY;rev();scrollTo(0,y)};r.append(e,h);d.append(mk('b',bn(i+1)+'. '+Q[i].q),mk('p',[x.c.join(', '),x.t.trim()].filter(Boolean).join('\n')),r);return d}))};
+const btn=()=>{const n=Q.some((_,i)=>pub(i));$('send').disabled=$('copy').disabled=!(n&&$('ok').checked);$('pdf').disabled=!n};
+const pack=()=>Q.flatMap((q,i)=>pub(i)?[{n:i+1,q:q.q,c:S.a[i].c,a:S.a[i].t.trim()}]:[]);
+const text=(l,nm)=>'নিজের মনের কথা'+(nm?'\nনাম: '+nm:'')+'\n\n'+l.map(x=>`${bn(x.n)}. ${x.q}\nউত্তর: ${[(x.c||[]).join(', '),x.a].filter(Boolean).join('। ')}`).join('\n\n');
+const copy=async()=>{const t=text(pack(),S.nm);try{await navigator.clipboard.writeText(t);return true}catch{$('out').value=t;$('out').hidden=false;$('out').focus();$('out').select();return false}};
+$('copy').onclick=async()=>{$('msg').textContent=await copy()?'কপি হয়েছে। এবার WhatsApp বা Messenger-এ পেস্ট করে পাঠাও।':'নিচের লেখা চেপে ধরে কপি করো, তারপর পাঠাও।'};
+$('send').onclick=async()=>{$('send').disabled=true;$('msg').textContent='জমা হচ্ছে…';S.id||=newId();save();
+ try{await api('POST',{id:S.id,name:S.nm,answers:pack(),consent:true});S.sent=true;save();$('pull').hidden=false;$('msg').textContent='জমা হয়েছে। নিজের কথা লেখার জন্য ধন্যবাদ। পরে কিছু বদলালে আবার জমা দিতে পারো।'}
+ catch{$('msg').textContent='সরাসরি জমা হওয়া নিশ্চিত করা যায়নি। “উত্তর কপি করি” চাপো, তারপর WhatsApp বা Messenger-এ পেস্ট করে পাঠাও। তোমার লেখা মুছে যায়নি।'}
+ btn()};
+$('pdf').onclick=()=>{sheet($('sheet'),{name:S.nm,at:new Date(),answers:pack()});toPdf(S.nm)};
+$('pull').onclick=async()=>{$('pull').disabled=true;try{await api('DELETE',{id:S.id});S.sent=false;S.id='';save();$('pull').hidden=true;$('msg').textContent='জমা দেওয়া উত্তর মুছে ফেলা হয়েছে। এই ব্রাউজারের লেখা রয়ে গেছে।'}catch{$('msg').textContent='মোছা নিশ্চিত করা যায়নি। আবার চেষ্টা করো।'}$('pull').disabled=false};
+$('ok').onchange=btn;$('nm').oninput=e=>{S.nm=e.target.value;save()};
+$('a').oninput=()=>{stop();A(S.i).t=$('a').value;meter();save()};$('pv').onchange=e=>{A(S.i).p=e.target.checked;save()};
+$('prev').onclick=()=>go(S.i-1);$('next').onclick=()=>S.i===N-1?show('rev'):go(S.i+1);
+$('start').onclick=()=>go(S.i);$('inlist').onclick=$('tolist').onclick=()=>show('list');$('torev').onclick=()=>show('rev');$('back').onclick=()=>show('ask');
+$('wipe').onclick=()=>$('wc').hidden=false;$('wn').onclick=()=>$('wc').hidden=true;$('wy').onclick=()=>{S={i:0,view:'intro',a:{},nm:'',id:'',sent:false};try{localStorage.removeItem(K)}catch{}$('a').value='';show('intro')};
+document.addEventListener('visibilitychange',()=>document.hidden&&stop());
+
+$('tot').textContent=bn(N);
+const boot=d=>{let s=d&&d.a?d:null;if(!s)try{s=JSON.parse(localStorage.getItem(K))}catch{}if(s&&s.a)S={...S,...JSON.parse(JSON.stringify(s))};if(!(S.i>=0&&S.i<N))S.i=0;show(['intro','ask','list','rev'].includes(S.view)?S.view:'intro',false)};
+boot();
+}</script></body></html>

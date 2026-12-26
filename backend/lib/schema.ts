@@ -72,6 +72,14 @@ export const MIGRATIONS: { file: string; sentinel: string; statements: string[] 
       "CREATE INDEX IF NOT EXISTS idx_resets_user ON password_resets (user_id, created_at)",
     ],
   },
+  {
+    file: "0006_reflections.sql",
+    sentinel: "reflections",
+    statements: [
+      "CREATE TABLE IF NOT EXISTS reflections ( id TEXT PRIMARY KEY, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, name TEXT, answers TEXT NOT NULL, ip_hash TEXT )",
+      "CREATE INDEX IF NOT EXISTS idx_reflections_ip ON reflections (ip_hash, created_at)",
+    ],
+  },
 ];
 
 let ready = false;

@@ -172,3 +172,7 @@ Free audit requests (the "Website or Maps link + email" forms) have their own **
 - buttons to email the results with a ready-made message, or to reply on WhatsApp.
 
 Marking an audit **Sent** also moves the lead from New to Contacted. The tab badge shows how many audits are still open; it turns red when any are overdue. To test: `npm run audits:test`.
+
+## Private questionnaire (`/moner-kotha`)
+
+An unlisted, noindex form (`public/moner-kotha.html`). Entries are saved to the `reflections` table through `POST /api/reflections`, and the visitor can withdraw their own entry (`DELETE`, using a random key only their browser holds). Entries are read, exported as PDF (browser print) and deleted at `/admin/moner-kotha`, by the **owner** account only. Questions and the PDF layout live in `public/mk/`.

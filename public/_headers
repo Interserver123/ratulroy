@@ -34,3 +34,12 @@ https://:branch.:project.pages.dev/*
   X-Robots-Tag: noindex, nofollow, noarchive
   Cache-Control: no-store
   X-Frame-Options: DENY
+/admin/moner-kotha
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+# Private questionnaire: unlisted, and the only page allowed to use the microphone (voice typing).
+/moner-kotha
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-cache
+  ! Permissions-Policy
+  Permissions-Policy: camera=(), microphone=(self), geolocation=(), payment=(), usb=()

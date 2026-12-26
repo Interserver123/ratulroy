@@ -1,0 +1,24 @@
+/* The designed document: on screen in the admin page, and as the printed PDF everywhere. */
+#sheet{color-scheme:light;font:400 11.5pt/1.6 "Hind Siliguri",sans-serif;color:#33292d;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#sheet *{box-sizing:border-box}#sheet p{margin:0}
+.s-cover{position:relative;overflow:hidden;background:#f8ece8;padding:60mm 24mm 24mm}
+.s-cover svg{position:absolute;right:-22mm;top:-24mm;width:125mm}
+.s-cover>:not(svg){position:relative}
+.s-title{font:700 43pt/1.3 "Noto Serif Bengali",serif;color:#7a2e46;margin-bottom:3mm}
+.s-cover p{font-size:14pt;color:#6b545b}
+.s-meta{display:flex;gap:12mm;margin:22mm 0 14mm;font-weight:500}.s-meta div{flex:1;border-bottom:.3mm solid #b98d99;padding-bottom:1mm;overflow-wrap:anywhere}
+.s-cover .s-note{font-size:11pt}
+.s-part{padding:9mm 18mm 0}.s-part:last-child{padding-bottom:12mm}
+.s-head{display:flex;align-items:center;gap:4mm;background:#f8ece8;border-radius:4mm;padding:3.2mm 5mm;margin-bottom:6mm;break-after:avoid}
+.s-head span{width:11mm;height:11mm;border-radius:50%;background:#7a2e46;color:#fff;font:700 13pt/11mm "Noto Serif Bengali",serif;text-align:center;flex:none}
+.s-head b{font:700 16pt/1.35 "Noto Serif Bengali",serif;color:#7a2e46}
+.s-q{margin-bottom:6.5mm}.s-t{display:flex;gap:3mm;font-weight:500;break-inside:avoid;break-after:avoid}
+.s-t i{font-style:normal;font-weight:600;color:#a4506a;min-width:8mm}
+.s-c{margin:2mm 0 0 11mm;display:flex;flex-wrap:wrap;gap:2mm;break-inside:avoid}.s-c span{border:.3mm solid #a4506a;color:#7a2e46;border-radius:99px;padding:.4mm 3.5mm}
+#sheet .s-a{margin:2mm 0 0 11mm;padding-left:4mm;border-left:.5mm solid #e3c3ca;white-space:pre-wrap;overflow-wrap:anywhere;orphans:2;widows:2}
+@media screen{body>#sheet{display:none}}
+@media screen and (max-width:700px){.s-cover{padding:46mm 20px 28px}.s-title{font-size:34px}.s-part{padding:24px 16px 0}.s-meta{gap:20px;margin:36px 0 24px}.s-c,#sheet .s-a{margin-left:0}}
+@page{size:A4;margin:16mm 0}
+@page cover{margin:0}
+@media print{html,body{background:#fff!important;margin:0}body>:not(#sheet){display:none!important}#sheet{display:block!important}
+.s-cover{page:cover;height:296mm;padding-top:72mm;break-after:page}.s-part{padding-top:0;margin-bottom:9mm}.s-part:last-child{padding-bottom:0;margin:0}}

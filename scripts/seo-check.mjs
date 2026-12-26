@@ -43,7 +43,7 @@ const resolves = (href) => {
 };
 
 // Private routes (dashboard): must be noindex, unlinked, and absent from sitemap/llms.
-const isPrivate = (r) => r === "/admin" || r.startsWith("/admin/");
+const isPrivate = (r) => r === "/admin" || r.startsWith("/admin/") || r === "/moner-kotha";
 const privateRoutes = [...routes.keys()].filter(isPrivate);
 const headersFile = existsSync(join(DIST, "_headers")) ? readFileSync(join(DIST, "_headers"), "utf8") : "";
 
