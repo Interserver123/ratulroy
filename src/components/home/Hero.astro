@@ -14,7 +14,22 @@ const portraits = import.meta.glob<{ default: ImageMetadata }>(
 const portrait = Object.values(portraits)[0]?.default;
 
 const rotating = ["Google Maps rankings", "GBP optimization", "near-me searches", "booked jobs"];
-const marquee = [...proofBadges, ...heroPoints];
+// "Proof, not promises" strip: real results on the top lane, terms on the bottom lane.
+const lanes = [
+  {
+    dir: "left",
+    items: [
+      { icon: "★", title: "4.9 rating", text: "243 Fiverr reviews", tone: "warn", href: "/about" },
+      { icon: "☎", title: "461 calls", text: "From one Business Profile in 5 months", tone: "good", href: caseHref },
+      { icon: "▲", title: "+38%", text: "Map Pack visibility across service areas", tone: "good", href: "/case-studies/map-pack-service-areas" },
+      ...proofBadges
+        .filter((b) => b.title !== "White-hat")
+        .map((b, i) => ({ icon: ["L2", "5+", "⌖"][i] ?? "●", ...b, tone: "accent", href: undefined as string | undefined })),
+    ],
+  },
+  // Terms repeat twice so the lane is always wider than the screen (no gap at the loop point).
+  { dir: "right", items: [...heroPoints, ...heroPoints].map((b) => ({ icon: "✓", ...b, tone: "ink", href: undefined as string | undefined })) },
+];
 
 // Rank dots orbiting the portrait: a circular geo-grid, best ranks on the inner ring.
 const rings = [
@@ -203,28 +218,36 @@ const top3 = (k: "after" | "before") => cells.filter((cl) => cl[k] <= 3).length;
     </div>
   </div>
 
-  <div class="strip">
-    <p class="strip__title">
-      <strong>Proof, not promises</strong> · Receipts from 5+ years of ranking local businesses on
-      Google Maps.
-    </p>
-    <div class="marquee">
-      {
-        [0, 1].map((copy) => (
-          <ul class="marquee__track" aria-hidden={copy === 1 ? "true" : undefined}>
-            {marquee.map((b) => (
-              <li>
-                <svg viewBox="0 0 20 26" width="10" height="13" aria-hidden="true">
-                  <path d="M10 0C4.5 0 0 4.4 0 9.8 0 17.2 10 26 10 26s10-8.8 10-16.2C20 4.4 15.5 0 10 0zm0 13.6a3.8 3.8 0 1 1 0-7.6 3.8 3.8 0 0 1 0 7.6z" fill="currentColor" />
-                </svg>
-                <strong>{b.title}</strong>
-                <span>{b.text}</span>
-              </li>
-            ))}
-          </ul>
-        ))
-      }
+  <div class="strip" aria-labelledby="strip-title">
+    <div class="strip__head">
+      <p class="strip__title" id="strip-title">
+        <strong><span class="strip__ping" aria-hidden="true"><i></i></span>Proof, not promises</strong>
+        <span>Receipts from 5+ years of ranking local businesses on Google Maps.</span>
+      </p>
     </div>
+    {
+      lanes.map((lane) => (
+        <div class={`marquee marquee--${lane.dir}`}>
+          {[0, 1].map((copy) => (
+            <ul class="marquee__track" aria-hidden={copy === 1 ? "true" : undefined}>
+              {lane.items.map((b) => {
+                const Tag = b.href ? "a" : "span";
+                return (
+                  <li>
+                    <Tag class={`stop stop--${b.tone}`} href={b.href} tabindex={copy === 1 && b.href ? -1 : undefined}>
+                      <span class="stop__icon" aria-hidden="true">{b.icon}</span>
+                      <strong>{b.title}</strong>
+                      <span class="stop__text">{b.text}</span>
+                      {b.href && <span class="stop__go" aria-hidden="true">↗</span>}
+                    </Tag>
+                  </li>
+                );
+              })}
+            </ul>
+          ))}
+        </div>
+      ))
+    }
   </div>
 </section>
 
@@ -884,30 +907,97 @@ const top3 = (k: "after" | "before") => cells.filter((cl) => cl[k] <= 3).length;
   .strip {
     position: relative;
     margin-top: clamp(40px, 6vw, 64px);
-    padding: 20px 0 24px;
+    padding: 22px 0 26px;
     border-block: 1px solid var(--line);
-    background: rgb(255 255 255 / 60%);
+    background:
+      radial-gradient(60% 120% at 50% 0%, rgb(255 255 255 / 90%), transparent 70%),
+      rgb(255 255 255 / 55%);
+    overflow: hidden;
+  }
+  .strip__head {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 0 0 16px;
+    padding-inline: 16px;
   }
   .strip__title {
-    margin: 0 0 14px;
-    padding-inline: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 4px 10px;
+    margin: 0;
+    font-size: 0.9rem;
     text-align: center;
-    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .strip__title strong {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: var(--ink);
+  }
+  .strip__ping {
+    position: relative;
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .strip__ping i {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: strip-ping 2s var(--ease) infinite;
+  }
+  @keyframes strip-ping {
+    to {
+      transform: scale(3);
+      opacity: 0;
+    }
   }
   .marquee {
+    position: relative;
     display: flex;
     overflow: hidden;
-    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    padding-block: 6px;
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .marquee + .marquee {
+    margin-top: 6px;
+  }
+  /* The dashed "route" every stop sits on */
+  .marquee::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    border-top: 2px dashed var(--line-2, #cfd9d5);
   }
   .marquee__track {
+    position: relative;
     display: flex;
     flex-shrink: 0;
-    gap: 12px;
-    padding-right: 12px;
-    animation: marquee-x 40s linear infinite;
+    gap: 28px;
+    padding-right: 28px;
+    margin: 0;
+    padding-left: 0;
+    list-style: none;
+    animation: marquee-x 48s linear infinite;
   }
-  .marquee:hover .marquee__track {
+  .marquee--right .marquee__track {
+    animation-direction: reverse;
+    animation-duration: 40s;
+  }
+  .marquee:hover .marquee__track,
+  .marquee:focus-within .marquee__track {
     animation-play-state: paused;
   }
   @keyframes marquee-x {
@@ -915,21 +1005,76 @@ const top3 = (k: "after" | "before") => cells.filter((cl) => cl[k] <= 3).length;
       transform: translateX(-100%);
     }
   }
-  .marquee li {
+  .stop {
+    --tone: var(--accent);
+    --tone-soft: var(--accent-soft);
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
     white-space: nowrap;
-    padding: 9px 16px;
+    padding: 7px 16px 7px 7px;
     border-radius: 999px;
     background: #fff;
     border: 1px solid var(--line);
+    box-shadow: var(--shadow);
     font-size: 0.875rem;
+    color: var(--ink);
+    text-decoration: none;
+    transition:
+      transform 0.3s var(--ease),
+      border-color 0.3s var(--ease);
   }
-  .marquee li svg {
-    color: var(--accent);
+  .stop--good {
+    --tone: var(--good);
+    --tone-soft: var(--good-soft);
   }
-  .marquee li span {
+  .stop--warn {
+    --tone: #b37400;
+    --tone-soft: #fff4d6;
+  }
+  .stop--ink {
+    --tone: var(--ink);
+    --tone-soft: var(--bg);
+  }
+  .stop__icon {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--tone-soft);
+    color: var(--tone);
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .stop strong {
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+    color: var(--tone);
+  }
+  .stop--ink strong {
+    color: var(--ink);
+  }
+  .stop__text {
     color: var(--muted);
+  }
+  .stop__go {
+    color: var(--tone);
+    font-size: 0.8rem;
+  }
+  a.stop:hover,
+  a.stop:focus-visible {
+    transform: translateY(-2px);
+    border-color: var(--tone);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__track,
+    .strip__ping i {
+      animation: none;
+    }
+    .marquee {
+      overflow-x: auto;
+    }
   }
 </style>
